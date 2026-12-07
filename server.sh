@@ -4,6 +4,7 @@
 #   sh server.sh install <url-repo-git> [ramo]   # una volta, da root
 #   server.sh run                                 # usato dal servizio OpenRC
 #   server.sh update                              # usato da cron ogni 5 minuti
+#   server.sh models                              # scarica i modelli 3D IKEA mancanti
 #   server.sh status | logs
 #
 # Variabili: HOMEGRID_DIR (/opt/homegrid), HOMEGRID_PORT (8000), HOMEGRID_HOST (0.0.0.0)
@@ -39,6 +40,7 @@ install() {
   touch "$LOG" && chown "$APP_USER" "$LOG"
   as_user "$(command -v sh) ./server.sh deps"
   as_user "[ -f data/catalog.ikea.json ] || '$PY' -m homegrid fetch || echo 'Catalogo IKEA non scaricato: uso quello di prova.'"
+  fetch_models
 
   cat >/etc/init.d/$SERVICE <<EOF
 #!/sbin/openrc-run
@@ -64,6 +66,11 @@ EOF
   rc-service crond restart
   rc-service $SERVICE restart
   echo "HomeGrid su http://$(hostname -i 2>/dev/null | awk '{print $1}'):$PORT"
+}
+
+fetch_models() {
+  # riparte da dove era: scarica solo i modelli che mancano
+  as_user "'$PY' -m homegrid models" || echo "Modelli 3D non scaricati del tutto: riprova con server.sh models."
 }
 
 run() {
@@ -95,7 +102,8 @@ case "${1:-}" in
   run) run ;;
   update) update ;;
   deps) deps ;;
+  models) need_root; fetch_models; rc-service $SERVICE restart ;;
   status) rc-service $SERVICE status ;;
   logs) tail -n 100 -f "$LOG" ;;
-  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
