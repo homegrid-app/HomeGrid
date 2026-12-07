@@ -49,7 +49,7 @@ _LOCAL_ORIGIN = re.compile(r"^http://(localhost|127\.0\.0\.1)(:\d+)?$")
 
 def make_server(
     catalog: Catalog, port: int = 8000, allow_origin: str | None = None, model=None,
-    models3d: dict[str, Path] | None = None,
+    models3d: dict[str, Path] | None = None, host: str = "127.0.0.1",
 ) -> ThreadingHTTPServer:
     # indirizzo -> file: si serve solo quello che è in questo elenco
     meshes = {f"/models/{key}.glb": path for key, path in (models3d or {}).items()}
@@ -155,4 +155,4 @@ def make_server(
                 self._send(500, {"error": "internal error"})
                 raise
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return ThreadingHTTPServer((host, port), Handler)

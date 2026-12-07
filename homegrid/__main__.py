@@ -20,6 +20,7 @@ def main() -> int:
 
     serve = commands.add_parser("serve", help="avvia l'API in locale")
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--host", default="127.0.0.1", help="indirizzo di ascolto (0.0.0.0 per la rete)")
     serve.add_argument("--allow-origin", help="origine extra ammessa per la UI")
 
     generate = commands.add_parser("generate", help="genera un layout da un file JSON")
@@ -81,8 +82,8 @@ def main() -> int:
                 response = api.generate(json.load(file), catalog, brain.load(), files)
             print(json.dumps(response, indent=2, ensure_ascii=False))
             return 0
-        server = make_server(catalog, args.port, args.allow_origin, brain.load(), files)
-        print(f"HomeGrid su http://127.0.0.1:{args.port} (Ctrl+C per uscire)", flush=True)
+        server = make_server(catalog, args.port, args.allow_origin, brain.load(), files, args.host)
+        print(f"HomeGrid su http://{args.host}:{args.port} (Ctrl+C per uscire)", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
