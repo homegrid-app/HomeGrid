@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1c1c1c">
+<title>Planner · HomeGrid</title>
+<meta name="description" content="Plan a room with real IKEA products inside your budget.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the room</a>
+<header class="bar">
+  <a class="brand" href="./" aria-label="HomeGrid home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+    <span>HomeGrid</span>
+  </a>
+  <span class="crumb">Planner</span>
+  <p id="info" class="info"></p>
+</header>
+
+<main class="shell">
+  <form id="form" class="side" novalidate>
+    <fieldset class="block">
+      <legend>Room</legend>
+      <div id="types" class="seg" role="group" aria-label="Room type"></div>
+      <select id="type" hidden></select>
+      <div class="pair">
+        <label class="field"><span>Width</span><span class="unit"><input id="width" type="number" min="100" max="2000" value="400" required inputmode="numeric"><i>cm</i></span></label>
+        <label class="field"><span>Depth</span><span class="unit"><input id="depth" type="number" min="100" max="2000" value="350" required inputmode="numeric"><i>cm</i></span></label>
+      </div>
+      <div class="field">
+        <span id="wall-label">Wall colour</span>
+        <div class="swatch-row">
+          <div id="wall-presets" class="dots" role="group" aria-labelledby="wall-label"></div>
+          <input id="wall" type="color" value="#f2efe8" aria-label="Custom wall colour">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="block">
+      <legend>Budget</legend>
+      <div class="pair">
+        <label class="field"><span>Total</span><span class="unit"><input id="total" type="number" min="0" step="any" placeholder="No limit" value="800" inputmode="decimal"><i>€</i></span></label>
+        <label class="field"><span>Per item</span><span class="unit"><input id="per-item" type="number" min="0" step="any" placeholder="No limit" inputmode="decimal"><i>€</i></span></label>
+      </div>
+    </fieldset>
+
+    <details class="block" open>
+      <summary>Furniture</summary>
+      <div id="wishes"></div>
+      <div id="add-wish-box" class="inline" hidden>
+        <select id="extra" aria-label="Furniture type to add"></select>
+        <button type="button" class="btn ghost" id="add-wish">Add</button>
+      </div>
+    </details>
+
+    <details class="block">
+      <summary>Doors and windows</summary>
+      <div id="openings"></div>
+      <div class="inline">
+        <button type="button" class="btn ghost" id="add-door">Add door</button>
+        <button type="button" class="btn ghost" id="add-window">Add window</button>
+      </div>
+    </details>
+
+    <details class="block">
+      <summary>Colours and options</summary>
+      <label class="field"><span>Product palette</span><select id="preset"></select></label>
+      <div id="swatches" class="dots"></div>
+      <button type="button" class="btn ghost" id="add-colour">Add colour</button>
+      <label class="switch"><input id="model" type="checkbox"><i aria-hidden="true"></i><span id="model-text">Place furniture with the trained model</span></label>
+      <label class="switch"><input id="prefer-models" type="checkbox"><i aria-hidden="true"></i><span id="prefer-text">Prefer products with a real 3D model</span></label>
+    </details>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Plan the room</button>
+      <button type="button" class="btn tonal" id="shuffle" disabled>Shuffle positions</button>
+    </div>
+  </form>
+
+  <div class="main">
+    <div id="stats" class="stats" aria-live="polite"></div>
+    <p id="status" class="status" role="status"></p>
+
+    <section id="stage" class="stage" aria-label="Room views" tabindex="-1">
+      <div class="stage-bar">
+        <div class="tabs" role="tablist" aria-label="View">
+          <button type="button" role="tab" data-tab="three" aria-selected="true">3D</button>
+          <button type="button" role="tab" data-tab="plan" aria-selected="false">Plan</button>
+          <button type="button" role="tab" data-tab="elevations" aria-selected="false">Walls</button>
+          <button type="button" role="tab" data-tab="isometric" aria-selected="false">Isometric</button>
+        </div>
+        <div class="tools" data-for="three">
+          <button type="button" class="btn ghost" id="evening" aria-pressed="false">Evening light</button>
+          <button type="button" class="btn ghost" id="top-view">Top view</button>
+          <button type="button" class="btn ghost" id="home-view">Recentre</button>
+        </div>
+        <div class="tools" data-for="isometric" hidden>
+          <button type="button" class="btn ghost" id="turn">Rotate 90°</button>
+        </div>
+      </div>
+      <div data-view="three" class="view">
+        <div id="viewer"></div>
+        <p id="viewer-status" class="hint" role="status"></p>
+      </div>
+      <div data-view="plan" class="view" hidden><div class="room-wrap"><div id="room"></div></div></div>
+      <div data-view="elevations" class="view" hidden><div id="walls"></div></div>
+      <div data-view="isometric" class="view" hidden><svg id="iso" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    </section>
+
+    <div id="result"></div>
+  </div>
+</main>
+<script src="app.js"></script>
+<script src="views.js"></script>
+<script type="importmap">{"imports": {"three": "./vendor/three/build/three.module.min.js"}}</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

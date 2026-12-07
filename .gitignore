@@ -1,0 +1,11 @@
+.venv.nosync/
+__pycache__/
+*.pyc
+.DS_Store
+data/catalog.ikea.json
+*.nosync*
+
+# local browser profile and render intermediates
+web/.taste-skill/chrome-*/
+brag-output/work/frames/
+brag-output/work/shots/

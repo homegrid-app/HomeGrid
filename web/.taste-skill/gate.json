@@ -1,0 +1,344 @@
+{
+ "start": "2026-12-06T21:15:43.569Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-06T21:37:25.951Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T21:44:23.622Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 2,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T21:48:47.261Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T21:55:12.120Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T21:55:28.616Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "AI room layout planner",
+  "primary": "Plan a room",
+  "rounds": 3,
+  "start": "2026-12-06T21:15:43.569Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "f21b77fbd7ebc3f9:779c3379",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "f21b77fbd7ebc3f9",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "one-section",
+    "where": "section#planner > div.wrap > div.ui.app \"Living room520 × 420 cm9 pieces Budget u\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#planner > div.wrap > div.ui.app \"Living room520 × 420 cm9 pieces Budget u\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / footer#contact",
+    "msg": "582px between these sections, +310% against the median 142px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#faq / footer#contact"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "section-gaps",
+    "where": "section#faq / footer#contact",
+    "msg": "241px between these sections, +28% against the median 189px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Plan a room\"",
+    "msg": "\"Plan a room\" goes to app.html, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"HomeGrid\"",
+    "msg": "\"HomeGrid\" opens a section headed \"AI room planner for real furniture\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Planner\"",
+    "msg": "\"Planner\" opens a section headed \"Every piece placed and priced\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"3D room407 products as real models\"",
+    "msg": "\"3D room407 products as real models\" opens a section headed \"Checks the room before you buy. Budget, doors, col\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Features\"",
+    "msg": "\"Features\" opens a section headed \"Checks the room before you buy. Budget, doors, col\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Model\"",
+    "msg": "\"Model\" opens a section headed \"Trained on 9,009 real rooms\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Budget checkTotal and per-piec\"",
+    "msg": "3 entries of one menu go to the same place (#features): \"Budget checkTotal and per-piec\", \"Plan and wallsTop view and fou\", \"3D room407 products as real mo\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.d-win__body > div.rooms > div.t:nth-of-type(5) > b \"Kitchen\"",
+    "msg": "3 lines of div.ly-piece.d-win fade out under its edge (\"Kitchen\", \"€1,716.70\", \"360 × 300 cm · 11 piec\"): drawn at a fraction of #ecedea on #191a19, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Questions\" 147); 65 words a screen across the page (389 words in 6 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "progress-bar",
+    "where": "div.ui.app > div.app__pane.app__pane--list > div.pl__budget > div.pl__meter \"Budget used €940.75 of €1,500\"",
+    "msg": "a progress or meter bar on the page, like the one in \"Budget used €940.75 of €1,500\": the house rules have no drag or progress bars",
+    "fix": "show the figure in words or as a number (\"2 of 5 done\"), not as a bar that fills",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"See a planned room\"",
+    "msg": "the button \"See a planned room\" (#2a2a2a) stands only 1.19:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.f-pane > div.f-views > div:nth-of-type(1) > span \"3D\"",
+    "msg": "a muted 13px line of 1 row sits 1px under the drawing (svg): it reads as a caption: \"3D\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.f-pane > div.f-views > div:nth-of-type(2) > span \"Plan\"",
+    "msg": "a muted 13px line of 1 row sits 1px under the drawing (svg): it reads as a caption: \"Plan\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.f-pane > div.f-views > div:nth-of-type(3) > span \"Walls\"",
+    "msg": "a muted 13px line of 1 row sits 1px under the drawing (svg): it reads as a caption: \"Walls\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "div.f-pane > div.f-views > div:nth-of-type(4) > span \"Isometric\"",
+    "msg": "a muted 13px line of 1 row sits 1px under the drawing (svg): it reads as a caption: \"Isometric\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"plan a room\"",
+    "msg": "\"plan a room\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"7 / 4 / 39 ms\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 218,
+   "layout": 34
+  }
+ },
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#faq / footer#contact",
+   "msg": "582px between these sections, +310% against the median 142px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#faq / footer#contact"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "one-section",
+   "where": "section#planner > div.wrap > div.ui.app \"Living room520 × 420 cm9 pieces Budget u\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#planner > div.wrap > div.ui.app \"Living room520 × 420 cm9 pieces Budget u\""
+   ],
+   "reason": "This is the kit's app-frame recipe (sections-library.md): one app window across the wrap under the section's h2; the window holds app chrome, not the section heading."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-06T21:48:47.265Z",
+ "openTold": true
+}

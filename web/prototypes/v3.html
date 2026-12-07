@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeGrid · Neural Field</title>
+<meta name="description" content="HomeGrid furnishes a room with real IKEA products inside your budget.">
+<meta name="theme-color" content="#F3F4F6">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --bg: #F3F4F6; --ink: #0C1020; --muted: #545B6E; --line: rgb(12 16 32 / .12); --blue: #0B63E5; --orange: #F25C0F;
+  --hg-ink: var(--ink); --hg-muted: var(--muted); --hg-line: var(--line); --hg-accent: var(--blue); --hg-on-accent: #fff; --hg-mono: "JetBrains Mono", monospace; --hg-radius: 8px; }
+::selection { background: var(--blue); color: #fff; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Instrument Sans", system-ui, sans-serif; }
+#field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+.mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .01em; }
+
+header .wrap { display: flex; align-items: center; gap: 40px; height: 72px; }
+.logo { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; }
+.logo i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--orange), transparent 60%), var(--blue); }
+header nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); } header nav a { text-decoration: none; transition: color .2s; } header nav a:hover { color: var(--ink); }
+header .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .12s var(--out), background-color .25s; }
+.btn:hover { background: var(--blue); } .btn:active { transform: scale(.97); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.btn.ghost { background: rgb(255 255 255 / .6); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); } .btn.ghost:hover { background: #fff; }
+
+.hero { min-height: calc(100svh - 72px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; padding-block: 24px 80px; }
+.hero h1 { margin: 0; font-weight: 600; font-stretch: 82%; font-size: clamp(54px, 7vw, 108px); line-height: .92; letter-spacing: -.04em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero .lead { margin: 28px 0 0; font-size: 19px; color: var(--muted); max-width: 40ch; }
+.hero .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+.h-in > * { animation: v3-in 1.1s var(--out) both; } .h-in > :nth-child(2) { animation-delay: .1s; } .h-in > :nth-child(3) { animation-delay: .2s; }
+@keyframes v3-in { from { opacity: 0; transform: translate3d(0, 20px, 0); filter: blur(6px); } }
+/* the right column is an empty stage: the particles draw the plan there */
+.stage { position: relative; aspect-ratio: 1.15; }
+.readout { position: absolute; left: 0; right: 0; bottom: -64px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; animation: v3-in 1s var(--out) .8s both; }
+.chips { display: flex; gap: 6px; }
+.chip { border: 0; height: 32px; padding: 0 12px; border-radius: 99px; background: rgb(255 255 255 / .7); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font: 500 13px "Instrument Sans"; transition: background-color .2s, color .2s, transform .12s var(--out); }
+.chip:active { transform: scale(.96); } .chip[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.state { color: var(--muted); } .state b { color: var(--ink); font-weight: 500; }
+.state .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 8px; transition: background-color .3s; }
+.state.solved .dot { background: var(--blue); }
+
+section { padding-block: clamp(100px, 15vh, 170px); }
+h2 { margin: 0; font-weight: 600; font-stretch: 85%; font-size: clamp(40px, 5vw, 76px); line-height: .96; letter-spacing: -.035em; max-width: 15ch; text-wrap: balance; }
+.sub { margin: 22px 0 0; color: var(--muted); font-size: 18px; max-width: 50ch; }
+.panel { background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border-radius: 24px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 1px 2px rgb(12 16 32 / .05), 0 30px 60px -30px rgb(12 16 32 / .18); }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 72px; }
+.flow .panel { padding: 28px; position: relative; }
+.flow .tag { display: flex; justify-content: space-between; color: var(--muted); }
+.flow h3 { margin: 56px 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.flow p { margin: 0; color: var(--muted); }
+.flow .ent { margin-top: 24px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.flow .ent i { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--blue)); transform-origin: 0 50%; transform: scaleX(var(--k)); }
+
+.demo { padding: clamp(20px, 3vw, 40px); margin-top: 56px; }
+
+.model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.matrix { padding: 32px; }
+.mrow + .mrow { margin-top: 32px; }
+.mrow header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.mrow header b { font: 500 40px "JetBrains Mono", monospace; letter-spacing: -.04em; }
+.dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 5px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background-color .4s, transform .4s var(--out); transition-delay: calc(var(--n) * 8ms); }
+.matrix.is-in .dots i.on { background: var(--c); transform: scale(1.05); }
+.mstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+.mstats b { display: block; font: 500 28px "JetBrains Mono", monospace; letter-spacing: -.03em; }
+.mstats span { color: var(--muted); font-size: 14px; }
+
+.faqg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+.faqg .panel { padding: 8px 32px; }
+.close { text-align: center; } .close h2 { margin-inline: auto; font-size: clamp(48px, 7vw, 112px); max-width: 13ch; }
+footer { padding-block: 40px 104px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-top: 32px; }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  header nav { display: none; }
+  .hero, .model, .faqg { grid-template-columns: 1fr; } .stage { margin-bottom: 80px; }
+  .flow, .mstats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="page">
+<header id="top"><div class="wrap">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>HomeGrid</a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#ledger">Try a room</a><a href="#model">Model</a><a href="#faq">Questions</a></nav>
+  <span class="sp"></span><a class="btn sm" href="../app.html">Open the planner</a>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <div class="h-in">
+    <h1>Thousands of options. <em>One room that works.</em></h1>
+    <p class="lead">HomeGrid weighs every IKEA piece that could fit, then settles on the layout that fits your walls, clears your doors and stays inside your budget.</p>
+    <div class="btns"><a class="btn" href="../app.html">Plan a room</a><a class="btn ghost" href="#ledger">See a real plan</a></div>
+  </div>
+  <div class="stage" id="stage" role="img" aria-label="Particles settling into a furnished room plan">
+    <div class="readout">
+      <div class="chips" role="group" aria-label="Room to solve"><button class="chip" data-i="0" aria-pressed="true">Bedroom</button><button class="chip" data-i="1" aria-pressed="false">Living room</button><button class="chip" data-i="2" aria-pressed="false">Study</button></div>
+      <p class="state mono" id="state" aria-live="polite" style="margin:0"><i class="dot"></i><b>Solving</b> bedroom</p>
+    </div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2 data-r>From every possibility to one plan.</h2>
+  <p class="sub" data-r style="--d:.08s">Each step removes options until only a room you could actually buy and live in is left.</p>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section id="ledger"><div class="wrap">
+  <h2 data-r>Twelve solved rooms. Pick one.</h2>
+  <p class="sub" data-r style="--d:.08s">Real HomeGrid output for three rooms at four budgets, priced from the IKEA Italia catalog.</p>
+  <div class="panel demo" data-r style="--d:.12s"><div id="demo"></div></div>
+</div></section>
+
+<section id="model"><div class="wrap model">
+  <div>
+    <h2 data-r>It learned where furniture goes from 9,009 rooms.</h2>
+    <p class="sub" data-r style="--d:.08s">The network was trained on ProcTHOR-10K floor plans and tested on 907 rooms it had never seen. Asked which of two positions is better, it agrees with the real room far more often than plain rules do.</p>
+    <div class="mstats">
+      <div data-r><b>8,102</b><span>training rooms</span></div>
+      <div data-r style="--d:.06s"><b>31,368</b><span>test pairs</span></div>
+      <div data-r style="--d:.12s"><b>13</b><span>furniture types</span></div>
+    </div>
+  </div>
+  <div class="panel matrix" data-r style="--d:.1s">
+    <div class="mrow"><header><span>HomeGrid model</span><b>86.8%</b></header><div class="dots" data-k="87" style="--c:var(--blue)"></div></div>
+    <div class="mrow"><header><span>Plain rules</span><b>53.1%</b></header><div class="dots" data-k="53" style="--c:var(--orange)"></div></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faqg">
+  <h2 data-r>Questions</h2>
+  <div class="panel" data-r style="--d:.08s"><div id="faql"></div></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 data-r>Bring the chaos. Leave with a plan.</h2>
+  <p data-r style="--d:.1s;margin-top:40px"><a class="btn" href="../app.html">Plan a room</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>HomeGrid · Prices from the IKEA Italia catalog, 27 November 2026</span>
+  <span><a href="#how">How it works</a> · <a href="#model">Model</a> · <a href="#faq">Questions</a> · <a href="../app.html">Planner</a></span>
+</div></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const ENT = [1, .42, .04];
+$("flow").innerHTML = HG.STEPS.map(([h, p], i) => `<div class="panel" data-r style="--d:${i * .1}s"><div class="tag mono"><span>${["Input", "Constraint", "Output"][i]}</span><span>${["460 products", "≤ budget", "1 plan"][i]}</span></div><h3>${h}</h3><p>${p}</p><div class="ent"><i style="--k:${ENT[i]}"></i></div></div>`).join("");
+document.querySelectorAll(".dots").forEach((d) => { d.innerHTML = Array.from({ length: 100 }, (_, n) => `<i class="${n < +d.dataset.k ? "on" : ""}" style="--n:${n}"></i>`).join(""); });
+HG.ledger($("demo"), { wall: "#0C1020", stroke: "rgb(12 16 32 / .3)", door: "#0B63E5", window: "#0B63E5", bg: "#FFFFFF", font: "Instrument Sans", rx: 2, dims: "#0B63E5" });
+HG.faq($("faql"));
+HG.reveal();
+HG.switcher(3);
+
+// Field: particles drift on a flow field, then settle onto the outline of a real plan.
+(() => {
+  const c = HG.canvas($("field")), ctx = c.ctx, stage = $("stage"), state = $("state");
+  const SEQ = [["bedroom", 800], ["living_room", 1200], ["study", 600]];
+  const N = innerWidth < 700 ? 700 : 1400;
+  const P = Array.from({ length: N }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: 0, vy: 0, tx: 0, ty: 0, hue: Math.random() }));
+  let targets = [], room = 0, phase = 0, phaseT = 0;
+  // points along the walls and every piece's rectangle, in room centimetres
+  function sample(type, budget) {
+    const r = HG.ROOMS[type], pts = [];
+    const edge = (x1, y1, x2, y2, step, kind) => { const L = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(L / step)); for (let i = 0; i < n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n, kind]); };
+    const rect = (x, y, w, d, step, kind) => { edge(x, y, x + w, y, step, kind); edge(x + w, y, x + w, y + d, step, kind); edge(x + w, y + d, x, y + d, step, kind); edge(x, y + d, x, y, step, kind); };
+    rect(0, 0, r.width, r.depth, 3.2, 0);
+    for (const [, cat, , , x, y, w, d] of HG.plan(type, budget).pieces) rect(x, y, w, d, cat.includes("plant") || cat.includes("lamp") ? 4 : 5, 1);
+    return { pts, w: r.width, d: r.depth };
+  }
+  function assign() {
+    const [t, b] = SEQ[room];
+    const s = sample(t, b), box = stage.getBoundingClientRect();
+    const sc = Math.min(box.width / s.w, box.height / s.d) * 0.92;
+    const ox = box.left + (box.width - s.w * sc) / 2, oy = box.top + scrollY + (box.height - s.d * sc) / 2;
+    targets = s.pts.map(([x, y, k]) => [ox + x * sc, oy + y * sc, k]);
+    P.forEach((p, i) => { const tg = targets[i % targets.length]; p.tx = tg[0] + (Math.random() - .5) * 2; p.ty = tg[1] + (Math.random() - .5) * 2; p.k = tg[2]; });
+    document.querySelectorAll(".chip").forEach((ch) => ch.setAttribute("aria-pressed", +ch.dataset.i === room));
+  }
+  function setState(solved) {
+    const [t, b] = SEQ[room], p = HG.plan(t, b);
+    state.classList.toggle("solved", solved);
+    state.innerHTML = solved
+      ? `<i class="dot"></i><b>Solved</b> ${p.pieces.length} pieces · ${HG.eur.format(p.total)} of ${HG.eur0.format(b)} · ${p.ms} ms`
+      : `<i class="dot"></i><b>Solving</b> ${HG.ROOM_NAME[t].toLowerCase()}`;
+  }
+  document.querySelectorAll(".chip").forEach((ch) => ch.addEventListener("click", () => { room = +ch.dataset.i; assign(); phase = 0; phaseT = 0; setState(false); }));
+  c.onResize = () => assign();
+  assign(); setState(false);
+  // phases: 0 chaos (1.4 s), 1 settle (until 6 s), 2 release (1.6 s) then next room
+  let lastNow = performance.now();
+  HG.loop((t, dt, inp) => {
+    const now = performance.now(); phaseT += Math.min(.25, (now - lastNow) / 1000); lastNow = now;
+    if (phase === 0 && phaseT > 1.0) { phase = 1; phaseT = 0; }
+    else if (phase === 1 && phaseT > 0.9 && !state.classList.contains("solved")) setState(true);
+    else if (phase === 1 && phaseT > 6) { phase = 2; phaseT = 0; }
+    else if (phase === 2 && phaseT > 1.6) { room = (room + 1) % SEQ.length; assign(); phase = 0; phaseT = 0; setState(false); }
+    if (HG.reduce) { phase = 1; setState(true); }
+    const { w, h } = c, sy = inp.scroll;
+    const inHero = Math.max(0, 1 - sy / (inp.vh * 0.9));
+    const pull = (phase === 1 ? Math.min(1, phaseT / 0.8) : 0) * inHero;
+    ctx.clearRect(0, 0, w, h);
+    const mx = inp.sx * w, my = inp.sy * h;
+    for (let b = 0; b < 2; b++) {
+      ctx.fillStyle = b ? "rgba(242,92,15,0.85)" : "rgba(11,99,229,0.85)";
+      ctx.beginPath();
+      for (let i = b; i < N; i += 2) {
+        const p = P[i];
+        // flow field
+        const a = Math.sin(p.x * 0.004 + t * 0.3) * 2 + Math.cos(p.y * 0.005 - t * 0.2) * 2 + p.hue;
+        p.vx += Math.cos(a) * 0.12 * (1 - pull); p.vy += Math.sin(a) * 0.12 * (1 - pull);
+        // cursor repels gently
+        const dx = p.x - mx, dy = (p.y - sy) - my, dd = dx * dx + dy * dy;
+        if (dd < 14000) { const f = (1 - dd / 14000) * 0.9; p.vx += dx / 90 * f; p.vy += dy / 90 * f; }
+        if (pull > 0) { p.vx += (p.tx - p.x) * 0.06 * pull; p.vy += (p.ty - p.y) * 0.06 * pull; }
+        p.vx *= pull > 0 ? 0.78 : 0.94; p.vy *= pull > 0 ? 0.78 : 0.94;
+        p.x += p.vx; p.y += p.vy;
+        // wrap in document space around the viewport while free
+        if (pull === 0) { if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10; if (p.y < sy - 10) p.y = sy + h + 10; if (p.y > sy + h + 10) p.y = sy - 10; }
+        const vy = p.y - sy;
+        if (vy < -4 || vy > h + 4) continue;
+        const r = p.k && pull > 0.5 ? 1.5 : 1.1;
+        ctx.moveTo(p.x + r, vy); ctx.arc(p.x, vy, r, 0, 6.283);
+      }
+      ctx.globalAlpha = 0.35 + 0.65 * Math.max(inHero, 0.25);
+      ctx.fill();
+    }
+  });
+})();
+</script>
+</body>
+</html>

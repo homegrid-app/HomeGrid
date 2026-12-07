@@ -1,0 +1,20 @@
+{
+  "palettes": [
+    "charcoal-room-sage"
+  ],
+  "types": [
+    "gabarito"
+  ],
+  "dealt": [
+    "gabarito",
+    "schibsted",
+    "reddit"
+  ],
+  "moments": [
+    {
+      "id": "liquid-type",
+      "at": "2026-12-06T21:15:51.668Z",
+      "seed": "f36a79cf"
+    }
+  ]
+}

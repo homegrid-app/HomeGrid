@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeGrid · Orbit</title>
+<meta name="description" content="HomeGrid furnishes a room with real IKEA products inside your budget.">
+<meta name="theme-color" content="#030305">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --bg: #030305; --ink: #F2F1EE; --muted: #9C9AA3; --line: rgb(255 255 255 / .1); --orange: #FF7A2F; --blue: #3D8BFF;
+  --hg-ink: var(--ink); --hg-muted: var(--muted); --hg-line: var(--line); --hg-accent: var(--ink); --hg-on-accent: #030305; --hg-mono: "Sora", sans-serif; --hg-radius: 99px; }
+::selection { background: var(--orange); color: #030305; }
+body { background: var(--bg); color: var(--ink); font: 300 17px/1.65 "Sora", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+.wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(rgb(3 3 5 / .85), rgb(3 3 5 / .5)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+header .wrap { display: flex; align-items: center; gap: 40px; height: 76px; }
+.logo { font-weight: 500; font-size: 17px; letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(from 200deg, var(--orange), #FF3D3D, var(--blue), var(--orange)); }
+header nav { display: flex; gap: 30px; font-size: 14px; color: var(--muted); margin-inline: auto; } header nav a { text-decoration: none; transition: color .2s; } header nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: #030305; text-decoration: none; font-weight: 500; font-size: 15px; transition: transform .12s var(--out), background-color .2s; }
+.btn:hover { background: #fff; } .btn:active { transform: scale(.97); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); } .btn.ghost:hover { box-shadow: inset 0 0 0 1px #fff; }
+
+/* chapters: each screen gives the swarm a shape */
+.chapter { min-height: 100svh; display: grid; align-items: center; position: relative; }
+.hero { text-align: center; place-items: center; }
+.hero h1 { margin: 0 auto; font-weight: 300; font-size: clamp(30px, 2.2vw + 14px, 50px); line-height: 1.08; letter-spacing: -.03em; max-width: 13ch; text-wrap: balance; }
+.hero .lead { margin: 16px auto 0; color: var(--muted); max-width: 30ch; font-size: 15px; }
+.hero .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.hero .btn { height: 42px; padding: 0 20px; font-size: 14px; }
+.btn.glow { background: rgb(10 10 14 / .7); color: var(--ink); position: relative; isolation: isolate; }
+.btn.glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(110deg, #FF5E1A, #D946EF 50%, #38BDF8); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; }
+.btn.glow:hover { background: rgb(22 18 30 / .8); }
+.h-in > * { animation: v8-in 1.8s var(--out) both; } .h-in > :nth-child(2) { animation-delay: .25s; } .h-in > :nth-child(3) { animation-delay: .4s; }
+@keyframes v8-in { from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(8px); } }
+.scrollcue { position: absolute; bottom: 88px; left: 50%; translate: -50% 0; font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+
+.side { width: min(420px, 100%); }
+.side.right { margin-left: auto; }
+h2 { margin: 0; font-weight: 300; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.sub { margin: 20px 0 0; color: var(--muted); font-size: 17px; }
+.readout { margin-top: 28px; display: grid; gap: 0; }
+.readout div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.readout b { font-weight: 500; }
+.rooms { display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
+.rooms button { border: 0; height: 36px; padding: 0 16px; border-radius: 99px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; font: 400 14px "Sora"; transition: background-color .2s, color .2s, transform .12s var(--out); }
+.rooms button:active { transform: scale(.96); }
+.rooms button[aria-pressed="true"] { background: var(--ink); color: #030305; }
+.steps { margin-top: 32px; display: grid; gap: 20px; counter-reset: s; }
+.steps div { padding-left: 44px; position: relative; }
+.steps div::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); display: grid; place-items: center; font-size: 13px; }
+.steps b { font-weight: 500; display: block; } .steps span { color: var(--muted); font-size: 15px; }
+
+.glass { background: rgb(12 12 18 / .66); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+.ledger { padding: clamp(20px, 3vw, 40px); margin-top: 48px; }
+.ledger .hg-plan { background: rgb(0 0 0 / .3); border-radius: 16px; padding: 12px; }
+.ledger .hg-total { font-weight: 300; }
+/* charged: the swarm is running along the panel's edge */
+.ledger { position: relative; isolation: isolate; transition: background-color .8s var(--out); }
+.ledger::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(120deg, #FF5E1A, #D946EF 45%, #2563EB 75%, #38BDF8); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .8s var(--out); pointer-events: none; }
+.ledger.charged { background: rgb(8 8 12 / .74); }
+.ledger.charged::before { opacity: 1; }
+.ledger .hg-meter i { background: linear-gradient(90deg, #38BDF8, #2563EB 30%, #D946EF 65%, #FF5E1A); }
+.ledger .hg-total { transition: color .3s; }
+.ledger.surge .hg-total { color: #FFD9C2; }
+.stat { font-weight: 200; font-size: clamp(64px, 7.5vw, 116px); line-height: .9; letter-spacing: -.06em; margin: 24px 0 0; background: none; }
+.stat small { font-size: .3em; letter-spacing: -.02em; color: var(--muted); }
+.vs { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+.vs b { display: block; color: var(--ink); font-weight: 400; font-size: 24px; }
+.faq { padding: 8px 32px; margin-top: 40px; }
+.faq .hg-q summary { font-weight: 400; }
+.close { text-align: center; place-items: center; }
+.close h2 { font-size: clamp(44px, 6vw, 92px); font-weight: 250; max-width: 12ch; margin-inline: auto; }
+footer { position: relative; z-index: 1; padding-block: 40px 110px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-top: 32px; }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+@media (max-width: 900px) { header nav { display: none; } header .btn { margin-left: auto; } .side.right { margin-left: 0; } .chapter:not(.hero):not(.close) { align-items: end; padding-bottom: 96px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+<header id="top"><div class="wrap">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>HomeGrid</a>
+  <nav aria-label="Sections"><a href="#plan">The plan</a><a href="#ledger">Budget</a><a href="#model">Model</a><a href="#faq">Questions</a></nav>
+  <a class="btn sm" href="app-v8.html">Open the planner</a>
+</div></header>
+
+<main id="main">
+<section class="chapter hero" data-shape="ring"><div class="wrap h-in">
+  <h1>Everything that could fit, settled into one room.</h1>
+  <p class="lead">HomeGrid places the pieces that fit your walls and your budget.</p>
+  <div class="btns"><a class="btn glow" href="app-v8.html">Plan a room</a><a class="btn ghost" href="#plan">See how it works</a></div>
+</div></section>
+
+<section class="chapter" id="plan" data-shape="plan"><div class="wrap">
+  <div class="side right">
+    <h2 data-r>The swarm becomes a floor plan.</h2>
+    <p class="sub" data-r style="--d:.08s">Every point now sits on a wall or a real piece of furniture. Choose a room to see it redrawn.</p>
+    <div class="rooms" role="group" aria-label="Room" data-r style="--d:.12s"><button data-t="bedroom" aria-pressed="true">Bedroom</button><button data-t="living_room" aria-pressed="false">Living room</button><button data-t="study" aria-pressed="false">Study</button></div>
+    <div class="readout" data-r style="--d:.16s" aria-live="polite"><div><span>Size</span><b id="r-size">400 × 350 cm</b></div><div><span>Pieces</span><b id="r-n">7</b></div><div><span>Total</span><b id="r-total">€799.95 of €800</b></div><div><span>Planned in</span><b id="r-ms">24 ms</b></div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="how" data-shape="steps"><div class="wrap">
+  <div class="side">
+    <h2 data-r>Three things from you.</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</div></section>
+
+<section id="ledger" data-shape="frame" style="padding-block:120px"><div class="wrap">
+  <h2 data-r style="max-width:14ch">Change the budget, change the room.</h2>
+  <p class="sub" data-r style="--d:.08s;max-width:46ch">Twelve real plans: three rooms at four budgets, priced from the IKEA Italia catalog.</p>
+  <div class="glass ledger" data-r style="--d:.12s"><div id="demo"></div></div>
+</div></section>
+
+<section class="chapter" id="model" data-shape="spiral"><div class="wrap">
+  <div class="side right">
+    <h2 data-r>A galaxy of 9,009 rooms behind every plan.</h2>
+    <p class="sub" data-r style="--d:.08s">The layout model learned from ProcTHOR-10K floor plans, then was tested on 907 rooms it had never seen. Asked to pick the better of two positions, it gets it right far more often than plain rules.</p>
+    <p class="stat" data-r style="--d:.12s">86.8<small>%</small></p>
+    <div class="vs" data-r style="--d:.16s"><span><b>53.1%</b>plain rules</span><span><b>31,368</b>test pairs</span><span><b>8,102</b>training rooms</span></div>
+  </div>
+</div></section>
+
+<section id="faq" data-shape="dim" style="padding-block:120px"><div class="wrap">
+  <h2 data-r>Questions</h2>
+  <div class="glass faq" data-r style="--d:.08s"><div id="faql"></div></div>
+</div></section>
+
+<section class="chapter close" data-shape="ring2"><div class="wrap">
+  <h2 data-r>Your room is somewhere in there.</h2>
+  <p data-r style="--d:.1s;margin-top:36px"><a class="btn" href="app-v8.html">Plan a room</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>HomeGrid · Prices from the IKEA Italia catalog, 27 November 2026</span>
+  <span><a href="#plan">The plan</a> · <a href="#model">Model</a> · <a href="#faq">Questions</a> · <a href="app-v8.html">Planner</a></span>
+</div></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$("steps").innerHTML = HG.STEPS.map(([h, p], i) => `<div data-r style="--d:${i * .1 + .1}s"><b>${h}</b><span>${p}</span></div>`).join("");
+HG.ledger($("demo"), { wall: "#F2F1EE", stroke: "rgb(255 255 255 / .35)", fill: "rgb(255 255 255 / .05)", real: false, text: "#F2F1EE", door: "#FF7A2F", window: "#3D8BFF", bg: "#09090D", font: "Sora", rx: 3, dims: "#9C9AA3", lamp: "#FFB36B", plant: "#3D8BFF" }, { onChange: () => dispatchEvent(new Event("v8-pulse")) });
+HG.faq($("faql"));
+HG.reveal();
+HG.switcher(8);
+
+// room chips update the readout; the swarm module listens for the same event
+document.querySelectorAll(".rooms button").forEach((b) => b.addEventListener("click", () => {
+  const room = b.dataset.t, budget = { bedroom: 800, living_room: 1200, study: 600 }[room], p = HG.plan(room, budget);
+  document.querySelectorAll(".rooms button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  $("r-size").textContent = `${HG.ROOMS[room].width} × ${HG.ROOMS[room].depth} cm`; $("r-n").textContent = p.pieces.length;
+  $("r-total").textContent = `${HG.eur.format(p.total)} of ${HG.eur0.format(budget)}`; $("r-ms").textContent = `${p.ms} ms`;
+  dispatchEvent(new CustomEvent("v8-room", { detail: room }));
+}));
+</script>
+<script type="module">
+import { createSwarm } from "./v8-swarm.js";
+const canvas = document.getElementById("sky");
+const reduce = HG.reduce;
+const swarm = createSwarm(canvas, { reduce, count: innerWidth < 700 ? 12000 : 22000 });
+if (!swarm) canvas.hidden = true;
+else {
+  const { U, SHAPES } = swarm;
+  const BUD = { bedroom: 800, living_room: 1200, study: 600 };
+  function planEdges(room) {
+    const r = HG.ROOMS[room], k = 1 / Math.max(r.width, r.depth), e = [];
+    // centred, y up for GL
+    const P = (x, y) => [(x - r.width / 2) * k, (r.depth / 2 - y) * k];
+    const rect = (x, y, w, d) => { const a = P(x, y), b = P(x + w, y), c = P(x + w, y + d), q = P(x, y + d); e.push([...a, ...b], [...b, ...c], [...c, ...q], [...q, ...a]); };
+    rect(0, 0, r.width, r.depth); rect(0, 0, r.width, r.depth); // walls drawn twice: brighter than furniture
+    for (const [, , , , x, y, w, d] of HG.plan(room, BUD[room]).pieces) rect(x, y, w, d);
+    return e;
+  }
+  swarm.setPlan(planEdges("bedroom"));
+  addEventListener("v8-room", (ev) => { swarm.setPlan(planEdges(ev.detail)); U.uAgit.value = 1; });
+
+  const sections = [...document.querySelectorAll("[data-shape]")];
+  const W = [1, 0, 0, 0, 0, 0];
+  const panel = document.querySelector(".ledger");
+  let pulse = 0, flow = 0, surgeT;
+  addEventListener("v8-pulse", () => { pulse = 1; panel.classList.add("surge"); clearTimeout(surgeT); surgeT = setTimeout(() => panel.classList.remove("surge"), 700); if (reduce) requestAnimationFrame(frame); });
+  let mx = -9999, my = -9999, smx = mx, smy = my, lastY = scrollY, agit = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = innerHeight - e.clientY; if (smx < -999) { smx = mx; smy = my; } }, { passive: true });
+  addEventListener("pointerleave", () => { mx = my = -9999; });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { swarm.layout(); if (reduce) frame(performance.now()); }, 120); });
+
+  function target() {
+    const mid = innerHeight / 2; let best = sections[0], bd = Infinity;
+    for (const s of sections) { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = s; } }
+    const name = best.dataset.shape === "ring2" ? "ring" : best.dataset.shape;
+    return SHAPES.indexOf(name);
+  }
+  const t0 = performance.now(); let prev = t0;
+  function frame(now) {
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    const t = (now - t0) / 1000, ti = target();
+    const ease = reduce ? 1 : 1 - Math.exp(-dt * 2.4);
+    for (let i = 0; i < 6; i++) W[i] += ((i === ti ? 1 : 0) - W[i]) * ease;
+    const sum = W.reduce((a, b) => a + b, 0); for (let i = 0; i < 6; i++) U.uW.value[i] = W[i] / sum;
+    const pr = panel.getBoundingClientRect();
+    U.uFrame.value.set(pr.left, innerHeight - pr.bottom, pr.width, pr.height);
+    pulse *= Math.exp(-dt * 2.2); U.uPulse.value = reduce ? 0 : pulse;
+    flow += dt * (.012 + pulse * .12); U.uFlow.value = reduce ? 0 : flow;
+    panel.classList.toggle("charged", U.uW.value[5] > .55);
+    U.uTime.value = reduce ? 12 : t;
+    { const k = Math.min(1, Math.max(0, (t - .15) / 2.2)); U.uIntro.value = reduce ? 1 : 1 - Math.pow(1 - k, 3); }
+    const v = Math.abs(scrollY - lastY) / Math.max(dt, 1e-3); lastY = scrollY;
+    agit += (Math.min(1, v / 2500) - agit) * (1 - Math.exp(-dt * 3));
+    U.uAgit.value = Math.max(agit, U.uAgit.value * (1 - dt * 1.5));
+    U.uGain.value += ((ti === 4 ? .32 : 1) - U.uGain.value) * (reduce ? 1 : 1 - Math.exp(-dt * 2));
+    smx += (mx - smx) * Math.min(1, dt * 6); smy += (my - smy) * Math.min(1, dt * 6);
+    U.uMouse.value.set(mx < -999 ? -9999 : smx, my < -999 ? -9999 : smy);
+    swarm.render();
+  }
+  if (reduce) { frame(performance.now()); addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true }); addEventListener("v8-room", () => requestAnimationFrame(frame)); }
+  else {
+    let raf = 0; const loop = (n) => { frame(n); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { prev = performance.now(); raf = requestAnimationFrame(loop); } });
+  }
+}
+</script>
+</body>
+</html>

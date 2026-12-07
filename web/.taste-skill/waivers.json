@@ -1,0 +1,3 @@
+[
+  {"check": "one-section", "target": "section#planner > div.wrap > div.ui.app", "reason": "This is the kit's app-frame recipe (sections-library.md): one app window across the wrap under the section's h2; the window holds app chrome, not the section heading."}
+]

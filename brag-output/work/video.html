@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1c1c;--ink:#f1f1ef;--muted:#9a9b96;--acc:#8fa68e}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.disp{font-family:Gabarito,sans-serif;letter-spacing:-.04em;font-weight:500}
+.shot{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.cap{position:absolute;left:120px;bottom:110px;font-size:92px;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,20,20,.92) 0%,rgba(20,20,20,.6) 30%,rgba(20,20,20,0) 55%)}
+#hook{display:flex;flex-direction:column;justify-content:center;padding-left:160px}
+#hook .l{font-size:128px;line-height:1.08}
+#hook .l2{color:var(--acc)}
+.cursor{position:absolute;width:34px;height:34px;left:0;top:0}
+.typed{position:absolute;font:400 14px Figtree;color:#f1f1ef;white-space:pre}
+.caret{display:inline-block;width:1.5px;height:16px;background:#f1f1ef;vertical-align:-3px;margin-left:1px}
+.chip{position:absolute;left:124px;bottom:230px;font:500 30px "DM Mono",monospace;color:#1c1c1c;background:var(--acc);padding:10px 20px;border-radius:999px}
+#budget{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card{width:900px;padding:56px 64px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#222}
+.card .n{font-size:150px;line-height:1;font-variant-numeric:tabular-nums}
+.card .s{font-size:36px;color:var(--muted);margin-top:18px}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:40px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+#budget .cap2{font-size:92px;margin-top:70px}
+#outro{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.brand{display:flex;align-items:center;gap:30px;font-size:120px}
+.brand svg{width:120px;height:120px;fill:var(--acc)}
+.tag{font-size:56px;margin-top:40px}
+.small{font-size:34px;color:var(--muted);margin-top:26px}
+#dip{position:absolute;inset:0;background:var(--bg);pointer-events:none}
+</style></head><body>
+
+<div class="sc" id="hook">
+  <div class="l disp" id="h1">An empty bedroom.</div>
+  <div class="l disp l2" id="h2">€900 to fill it.</div>
+</div>
+
+<div class="sc" id="input">
+  <div id="inWrap" class="shot">
+    <img class="shot" src="shots/05-total-empty.png">
+    <div style="position:absolute;left:360px;top:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(28,28,28,.55),rgba(28,28,28,.97) 30%)"></div>
+    <div style="position:absolute;left:22px;top:422px;width:128px;height:33px;background:rgb(36,36,36)"></div><div class="typed" id="typed" style="left:31px;top:429px"></div>
+    <div id="btnGlow" style="position:absolute;left:20px;top:1020px;width:174px;height:44px;border-radius:10px;box-shadow:0 0 0 0 rgba(143,166,142,.7)"></div>
+    <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L9 21z" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="cap disp" id="cap2" style="left:auto;right:120px;bottom:auto;top:430px;text-align:right">Room size<br>and budget in.</div>
+</div>
+
+<div class="sc" id="result">
+  <img class="shot" id="r3d" src="shots/02-3d.png">
+  <div class="shade"></div>
+  <div class="chip" id="chip">planned in 17 ms</div>
+  <div class="cap disp" id="cap3">Real IKEA furniture out.</div>
+</div>
+
+<div class="sc" id="plan">
+  <img class="shot" id="rplan" src="shots/03-plan.png">
+  <div id="sweep" style="position:absolute;top:0;bottom:0;right:0;background:var(--bg)"></div>
+  <div class="shade"></div>
+  <div class="cap disp" id="cap4">No overlaps. Clear of<br>the door and window.</div>
+</div>
+
+<div class="sc" id="budget">
+  <div class="card" id="card">
+    <div class="n disp" id="num">€0.00</div>
+    <div class="s">of €900.00 budget</div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+  <div class="cap2 disp" id="cap5">30 cents to spare.</div>
+</div>
+
+<div class="sc" id="outro">
+  <div class="brand disp" id="ob"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>HomeGrid</div>
+  <div class="tag disp" id="ot">AI room planner for real furniture</div>
+  <div class="small" id="os">Runs on your computer. No account needed.</div>
+</div>
+
+<div id="dip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const inout=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const prog=(t,a,d)=>ease((t-a)/d);
+function rise(el,t,a,d=.45,dy=40){const p=prog(t,a,d);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
+const SC=[["hook",0,3],["input",3,7],["result",7,11],["plan",11,15],["budget",15,18],["outro",18,21]];
+window.render=function(t){
+  for(const [id,a,b] of SC) $(id).style.display=(t>=a&&t<b)||(id==="outro"&&t>=b)?"block":"none";
+  $("hook").style.display=t<3?"flex":"none";
+  $("budget").style.display=t>=15&&t<18?"flex":"none";
+  $("outro").style.display=t>=18?"flex":"none";
+  // dip through bg around each cut (old out 0.2s, new in 0.25s)
+  let dip=0;for(const c of [3,7,11,15,18]){if(t>c-.2&&t<c)dip=(t-(c-.2))/.2;if(t>=c&&t<c+.25)dip=1-(t-c)/.25;}
+  $("dip").style.opacity=cl(dip);
+  // 1 hook
+  rise($("h1"),t,.1,.5,50); rise($("h2"),t,.9,.5,50);
+  // 2 input
+  const lt=t-3, s=1.75+0.08*ease(lt/4);
+  $("inWrap").style.transform=`scale(${s}) translate(${-0}px,${-(110+(lt>2.3?380*inout((lt-2.3)/.8):0))}px)`;
+  const str="900", n=cl(Math.floor((lt-1.0)/.18)+1,0,3);
+  $("typed").innerHTML=(lt<1?"":str.slice(0,lt<1?0:n))+(lt>.7&&lt<2.4&&Math.floor(lt*2.5)%2==0?'<span class="caret"></span>':'');
+  // cursor path: start (230,520) -> total field (120,438) by 0.8 -> button (110,1045) by 2.9
+  let cx,cy; if(lt<2.2){const p=inout((lt-.1)/.7);cx=260+(110-260)*p;cy=560+(440-560)*p;} else {const p=inout((lt-2.2)/.7);cx=110;cy=440+(1036-440)*p;}
+  const press=lt>3.0&&lt<3.15?.85:1;
+  $("cur").style.transform=`translate(${cx}px,${cy}px) scale(${press})`;
+  const g=cl((lt-3.0)/.6); $("btnGlow").style.boxShadow=lt>3.0?`0 0 0 ${g*18}px rgba(143,166,142,${.7*(1-g)})`:"none";
+  rise($("cap2"),t,3.3,.5);
+  // 3 result
+  const r=t-7, z=1.22-0.14*ease(r/4);
+  $("r3d").style.transform=`translate(${-1140*(z-1)}px,${-600*(z-1)}px) scale(${z})`;
+  rise($("cap3"),t,7.3); rise($("chip"),t,8.3,.4,20);
+  // 4 plan
+  const q=t-11, z2=1.55;
+  $("rplan").style.transform=`translate(${-(1140*z2-960)}px,${-(600*z2-560)+20*ease(q/4)}px) scale(${z2})`;
+  $("sweep").style.left=(1920*inout((q-.05)/.8))+"px";
+  rise($("cap4"),t,11.6);
+  // 5 budget
+  const b=t-15, cp=inout((b-.1)/1.1), v=899.70*cp;
+  $("num").textContent="€"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  $("fill").style.width=(cp*99.967)+"%";
+  rise($("card"),t,15,.4,30); rise($("cap5"),t,16.1,.4);
+  // 6 outro
+  rise($("ob"),t,18.1,.5); rise($("ot"),t,18.5,.5); rise($("os"),t,18.9,.5);
+};
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]);
+render(0);
+</script></body></html>

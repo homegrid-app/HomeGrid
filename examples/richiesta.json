@@ -1,0 +1,14 @@
+{
+  "room": {
+    "width": 400,
+    "depth": 350,
+    "type": "bedroom",
+    "wall_color": "#f2efe8"
+  },
+  "budget": {
+    "total": 800,
+    "per_item": 300
+  },
+  "seed": 42,
+  "use_model": true
+}

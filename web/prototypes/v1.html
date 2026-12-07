@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeGrid · Spatial Grid</title>
+<meta name="description" content="HomeGrid furnishes a room with real IKEA products inside your budget.">
+<meta name="theme-color" content="#EDEDE8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --bg: #EDEDE8; --ink: #0E0E0D; --muted: #5E5E58; --line: rgb(14 14 13 / .14); --hot: #DD3F00;
+  --hg-ink: var(--ink); --hg-muted: var(--muted); --hg-line: var(--line); --hg-accent: var(--ink); --hg-on-accent: var(--bg); --hg-mono: "Geist Mono", monospace; --hg-radius: 2px; }
+::selection { background: var(--hot); color: #fff; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Geist", system-ui, sans-serif; }
+#space { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.mono { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
+
+header { position: sticky; top: 0; z-index: 20; }
+header .wrap { display: flex; align-items: center; gap: 36px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
+.logo svg { width: 22px; height: 22px; }
+header nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+header nav a { text-decoration: none; transition: color .2s; } header nav a:hover { color: var(--ink); }
+header .sp { flex: 1; }
+header::before { content: ""; position: absolute; inset: 0; background: rgb(237 237 232 / .7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); z-index: -1; opacity: var(--hb, 0); transition: opacity .3s; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: 15px; border-radius: 2px; transition: transform .12s var(--out), background-color .2s; }
+.btn:hover { background: var(--hot); } .btn:active { transform: scale(.97); }
+.btn svg { width: 14px; height: 14px; transition: transform .25s var(--out); } .btn:hover svg { transform: translateX(3px); }
+.btn.sm { height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); } .btn.line:hover { background: var(--ink); color: var(--bg); }
+
+/* hero */
+.hero { min-height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; padding-block: 48px 72px; }
+.hero h1 { margin: 0; font-weight: 650; font-size: clamp(52px, 7.4vw, 104px); line-height: .94; letter-spacing: -.045em; text-wrap: balance; }
+.hero h1 .hot { color: var(--hot); }
+.hero .lead { margin: 28px 0 0; max-width: 44ch; font-size: 19px; color: var(--muted); }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.coords { display: flex; gap: 28px; margin-top: 48px; color: var(--muted); }
+.coords b { display: block; color: var(--ink); font: 500 22px/1.1 "Geist Mono", monospace; letter-spacing: -.02em; text-transform: none; margin-top: 6px; }
+.probe { position: relative; background: rgb(255 255 255 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid var(--line); padding: 20px; }
+.probe__bar { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 12px; }
+.probe__plan { aspect-ratio: 1.15; }
+.probe__plan svg { width: 100%; height: 100%; }
+.probe__foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin: 16px -20px -20px; }
+.probe__foot div { padding: 12px 16px; border-left: 1px solid var(--line); } .probe__foot div:first-child { border: 0; }
+.probe__foot b { display: block; font: 500 17px "Geist Mono", monospace; font-variant-numeric: tabular-nums; margin-top: 4px; text-transform: none; }
+.probe .cross { position: absolute; width: 11px; height: 11px; } .probe .cross::before, .probe .cross::after { content: ""; position: absolute; background: var(--hot); }
+.probe .cross::before { left: 5px; top: 0; width: 1px; height: 11px; } .probe .cross::after { top: 5px; left: 0; height: 1px; width: 11px; }
+.cross.tl { left: -6px; top: -6px; } .cross.tr { right: -6px; top: -6px; } .cross.bl { left: -6px; bottom: -6px; } .cross.br { right: -6px; bottom: -6px; }
+.h-in > * { animation: v1-in 1s var(--out) both; } .h-in > :nth-child(2) { animation-delay: .08s; } .h-in > :nth-child(3) { animation-delay: .16s; } .h-in > :nth-child(4) { animation-delay: .24s; }
+.probe { animation: v1-probe 1.2s var(--out) .25s both; }
+@keyframes v1-in { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+@keyframes v1-probe { from { opacity: 0; transform: perspective(900px) rotateX(18deg) translate3d(0, 40px, 0); } }
+
+section { padding-block: clamp(96px, 14vh, 160px); }
+h2 { margin: 0; font-weight: 650; font-size: clamp(38px, 4.6vw, 64px); line-height: 1; letter-spacing: -.04em; text-wrap: balance; max-width: 16ch; }
+.sub { margin: 20px 0 0; max-width: 52ch; color: var(--muted); font-size: 18px; }
+
+/* axes: the three steps sit on x, y and z */
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 72px; border-top: 1px solid var(--ink); }
+.axis { padding: 28px 28px 0 0; position: relative; }
+.axis + .axis { padding-left: 28px; border-left: 1px solid var(--line); }
+.axis .ax { font: 500 64px/1 "Geist Mono", monospace; color: var(--hot); letter-spacing: -.04em; }
+.axis h3 { margin: 28px 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.axis p { margin: 0; color: var(--muted); max-width: 34ch; }
+
+.demo { background: rgb(255 255 255 / .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); padding: clamp(20px, 3vw, 40px); margin-top: 56px; }
+.head2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+
+/* model */
+.model { background: var(--ink); color: var(--bg); }
+.model h2 { color: var(--bg); } .model .sub { color: rgb(237 237 232 / .65); }
+.bars { margin-top: 64px; display: grid; gap: 28px; }
+.bar { display: grid; grid-template-columns: 180px minmax(0, 1fr) 90px; gap: 24px; align-items: center; }
+.bar .track { height: 44px; background: rgb(255 255 255 / .06); position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0; background: var(--c); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.6s var(--out) var(--d, 0s); }
+.bars.is-in .fill { transform: scaleX(var(--k)); }
+.bar b { font: 500 28px "Geist Mono", monospace; letter-spacing: -.03em; text-align: right; }
+.bar span { color: rgb(237 237 232 / .7); }
+.mfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 80px; border-top: 1px solid rgb(255 255 255 / .16); }
+.mfacts div { padding: 24px 24px 0 0; } .mfacts div + div { padding-left: 24px; border-left: 1px solid rgb(255 255 255 / .1); }
+.mfacts b { display: block; font: 500 36px "Geist Mono", monospace; letter-spacing: -.04em; margin-bottom: 6px; }
+.mfacts span { color: rgb(237 237 232 / .65); font-size: 15px; }
+
+.faqg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+.close { text-align: left; }
+.close h2 { font-size: clamp(48px, 7vw, 112px); max-width: 12ch; }
+footer { border-top: 1px solid var(--line); padding-block: 40px 96px; font-size: 14px; color: var(--muted); background: var(--bg); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+footer nav { display: flex; gap: 24px; } footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  header nav { display: none; }
+  .hero, .head2, .faqg { grid-template-columns: 1fr; }
+  .axes, .mfacts { grid-template-columns: 1fr; } .axis + .axis, .mfacts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; }
+  .bar { grid-template-columns: 1fr 70px; } .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .coords { flex-wrap: wrap; gap: 20px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="page">
+<header id="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="HomeGrid, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 8v8l10 5 10-5V8M12 13v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>HomeGrid</a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#ledger">Try a room</a><a href="#model">Model</a><a href="#faq">Questions</a></nav>
+  <span class="sp"></span>
+  <a class="btn sm" href="../app.html">Open the planner</a>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <div class="h-in">
+    <h1>Give it four walls. <span class="hot">It furnishes the room.</span></h1>
+    <p class="lead">Enter a room's size, its doors and windows and a budget. HomeGrid picks real IKEA products and places every piece inside the walls, in well under a second.</p>
+    <div class="btns"><a class="btn" href="../app.html">Plan a room <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="btn line" href="#ledger">Try a real plan</a></div>
+    <div class="coords mono"><div>Products<b>460</b></div><div>Rooms learned<b>9,009</b></div><div>Over budget<b>Never</b></div></div>
+  </div>
+  <figure class="probe" style="margin:0" aria-label="Live plan preview">
+    <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
+    <div class="probe__bar mono"><span id="p-room">Bedroom</span><span id="p-size">400 × 350 cm</span></div>
+    <div class="probe__plan" id="probe"></div>
+    <div class="probe__foot mono"><div>Pieces<b id="p-n">7</b></div><div>Total<b id="p-t">€799.95</b></div><div>Planned in<b id="p-ms">24 ms</b></div></div>
+  </figure>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2 data-r>Three numbers in, one furnished room out.</h2>
+  <p class="sub" data-r style="--d:.08s">No dragging boxes around a grid. You describe the room once and HomeGrid does the placing.</p>
+  <div class="axes">
+    <div class="axis" data-r style="--d:.1s"><div class="ax">x</div><h3>${s0}</h3><p>${p0}</p></div>
+    <div class="axis" data-r style="--d:.2s"><div class="ax">y</div><h3>${s1}</h3><p>${p1}</p></div>
+    <div class="axis" data-r style="--d:.3s"><div class="ax">z</div><h3>${s2}</h3><p>${p2}</p></div>
+  </div>
+</div></section>
+
+<section id="ledger"><div class="wrap">
+  <div class="head2"><h2 data-r>Change the budget. Watch the room change.</h2><p class="sub" data-r style="--d:.08s">These are twelve real plans from HomeGrid: three rooms, four budgets. Every price comes from the IKEA Italia catalog.</p></div>
+  <div class="demo" data-r style="--d:.12s"><div id="demo"></div></div>
+</div></section>
+
+<section id="model" class="model"><div class="wrap">
+  <h2 data-r>Trained on 9,009 real rooms.</h2>
+  <p class="sub" data-r style="--d:.08s">The layout model learned from ProcTHOR-10K floor plans where beds, desks and sofas usually go. Plain rules then check that nothing overlaps, sticks out or blocks a door.</p>
+  <div class="bars" data-r style="--d:.1s">
+    <p class="mono" style="margin:0;color:rgb(237 237 232 / .6)">Picks the better of two positions, 31,368 pairs in 907 rooms it never saw</p>
+    <div class="bar"><span>HomeGrid model</span><div class="track"><i class="fill" style="--c:var(--hot);--k:.868"></i></div><b>86.8%</b></div>
+    <div class="bar"><span>Plain rules</span><div class="track"><i class="fill" style="--c:rgb(237 237 232 / .35);--k:.531;--d:.15s"></i></div><b>53.1%</b></div>
+  </div>
+  <div class="mfacts">
+    <div data-r><b>8,102</b><span>rooms to learn from</span></div>
+    <div data-r style="--d:.06s"><b>907</b><span>rooms held back to test it</span></div>
+    <div data-r style="--d:.12s"><b>13</b><span>furniture types it learned</span></div>
+    <div data-r style="--d:.18s"><b>407</b><span>products with a real 3D model</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faqg">
+  <h2 data-r>Questions before you plan</h2>
+  <div id="faql" data-r style="--d:.08s"></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 data-r>Measure the room. We'll do the rest.</h2>
+  <div class="btns" data-r style="--d:.1s;margin-top:40px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="../app.html">Plan a room <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>HomeGrid · Prices from the IKEA Italia catalog, 27 November 2026</span>
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#model">Model</a><a href="#faq">Questions</a><a href="../app.html">Planner</a></nav>
+</div></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+// steps copy
+document.querySelectorAll(".axis").forEach((a, i) => { a.querySelector("h3").textContent = HG.STEPS[i][0]; a.querySelector("p").textContent = HG.STEPS[i][1]; });
+
+const theme = { wall: "#0E0E0D", stroke: "rgb(14 14 13 / .45)", door: "#FF4A00", window: "#FF4A00", bg: "#F6F6F3", font: "Geist", rx: 1 };
+const $ = (id) => document.getElementById(id);
+HG.cycle($("probe"), { ...theme, bg: "#F4F4F1" }, { onChange: (t, b, p) => {
+  $("p-room").textContent = `${HG.ROOM_NAME[t]} · ${HG.eur0.format(b)} budget`;
+  $("p-size").textContent = `${HG.ROOMS[t].width} × ${HG.ROOMS[t].depth} cm`;
+  $("p-n").textContent = p.pieces.length; $("p-t").textContent = HG.eur.format(p.total); $("p-ms").textContent = `${p.ms} ms`;
+}});
+HG.ledger($("demo"), { ...theme, bg: "#FAFAF8", dims: "#FF4A00" });
+HG.faq($("faql"));
+HG.reveal();
+HG.switcher(1);
+
+// Space: a perspective floor grid; the bedroom's real pieces rise as volumes while you scroll.
+(() => {
+  const c = HG.canvas(document.getElementById("space")), ctx = c.ctx;
+  const room = HG.ROOMS.bedroom, pieces = HG.plan("bedroom", 800).pieces;
+  const W = room.width, D = room.depth;
+  const header = document.querySelector("header");
+  let yaw = -0.6, pitch = 0.62;
+  function project(x, y, z, cam) {
+    // world: x right, z up, y depth; centre the room
+    let px = x - W / 2, py = y - D / 2, pz = z;
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    let rx = px * cy - py * sy, ry = px * sy + py * cy;
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    let yy = ry * cp - pz * sp, zz = ry * sp + pz * cp;
+    const dist = cam.dist + yy;
+    if (dist < 40) return null;
+    const f = cam.f / dist;
+    return [cam.cx + rx * f, cam.cy - zz * f];
+  }
+  function line(a, b) { if (a && b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } }
+  HG.loop((t, dt, inp) => {
+    header.style.setProperty("--hb", inp.scroll > 8 ? 1 : 0);
+    const { w, h } = c;
+    ctx.clearRect(0, 0, w, h);
+    const p = Math.min(1, inp.scroll / (inp.vh * 1.6));
+    const cam = {
+      yaw: -0.62 + (inp.sx - 0.5) * 0.5 + p * 0.9 + Math.sin(t * 0.15) * 0.04,
+      pitch: 0.78 - p * 0.28 + (inp.sy - 0.5) * 0.12,
+      dist: 900 - p * 220, f: Math.min(w, h) * 1.25,
+      cx: w * (w > 900 ? 0.62 : 0.5), cy: h * (0.62 - p * 0.08),
+    };
+    const fade = Math.max(0.22, 1 - Math.max(0, inp.scroll - inp.vh * 1.4) / inp.vh);
+    ctx.globalAlpha = fade;
+    // floor grid
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let g = -600; g <= W + 600; g += 50) line(project(g, -600, 0, cam), project(g, D + 600, 0, cam));
+    for (let g = -600; g <= D + 600; g += 50) line(project(-600, g, 0, cam), project(W + 600, g, 0, cam));
+    ctx.strokeStyle = "rgba(14,14,13,0.07)"; ctx.stroke();
+    // room outline + walls rising
+    const wallH = 270 * Math.min(1, p * 2.2);
+    const corners = [[0, 0], [W, 0], [W, D], [0, D]];
+    ctx.beginPath();
+    corners.forEach(([x, y], i) => { const [x2, y2] = corners[(i + 1) % 4]; line(project(x, y, 0, cam), project(x2, y2, 0, cam)); line(project(x, y, wallH, cam), project(x2, y2, wallH, cam)); line(project(x, y, 0, cam), project(x, y, wallH, cam)); });
+    ctx.strokeStyle = "rgba(14,14,13,0.5)"; ctx.lineWidth = 1.4; ctx.stroke();
+    // furniture volumes, staggered
+    pieces.forEach(([, cat, , , x, y, pw, pd, onTop, ph], i) => {
+      const k = Math.max(0, Math.min(1, p * 3 - i * 0.22));
+      if (k <= 0) return;
+      const z0 = onTop ? 55 : 0, z1 = z0 + ph * (1 - Math.pow(1 - k, 3));
+      const b = [[x, y], [x + pw, y], [x + pw, y + pd], [x, y + pd]];
+      ctx.beginPath();
+      b.forEach(([ax, ay], j) => { const [bx, by] = b[(j + 1) % 4]; line(project(ax, ay, z0, cam), project(bx, by, z0, cam)); line(project(ax, ay, z1, cam), project(bx, by, z1, cam)); line(project(ax, ay, z0, cam), project(ax, ay, z1, cam)); });
+      ctx.strokeStyle = i === 0 ? "rgba(255,74,0,0.9)" : "rgba(14,14,13,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+  });
+})();
+</script>
+</body>
+</html>

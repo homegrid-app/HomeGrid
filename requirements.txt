@@ -1,0 +1,2 @@
+ikea_api[requests]==2.4.0
+brotli==1.2.1

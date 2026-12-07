@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeGrid · Swiss Ledger</title>
+<meta name="description" content="HomeGrid furnishes a room with real IKEA products inside your budget.">
+<meta name="theme-color" content="#EEEADF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --paper: #EEEADF; --ink: #121212; --muted: #55524A; --line: #121212; --red: #C41E15;
+  --hg-ink: var(--ink); --hg-muted: var(--muted); --hg-line: rgb(18 18 18 / .2); --hg-accent: var(--ink); --hg-on-accent: var(--paper); --hg-mono: "IBM Plex Mono", monospace; --hg-radius: 0px; }
+::selection { background: var(--red); color: var(--paper); }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.5 "Archivo", system-ui, sans-serif; }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; padding-inline: 24px; }
+.mono { font: 500 12px/1.4 "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .03em; }
+/* background: the column grid breathes; one red rule sweeps it with the scroll */
+.cols { position: fixed; inset: 0; z-index: 0; pointer-events: none; padding-inline: 24px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; }
+.cols i { border-left: 1px solid rgb(18 18 18 / .06); border-right: 1px solid rgb(18 18 18 / .06); transform-origin: 50% 0; animation: v4-col 1.6s var(--out) both; animation-delay: calc(var(--n) * 50ms); }
+@keyframes v4-col { from { transform: scaleY(0); } }
+.sweep { position: fixed; left: 0; top: 0; width: 100%; height: 2px; background: var(--red); z-index: 0; transform-origin: 0 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+
+header { border-bottom: 2px solid var(--line); }
+header .g { align-items: center; height: 56px; }
+.logo { grid-column: span 3; font: 900 20px "Archivo"; font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em; text-decoration: none; }
+header nav { grid-column: 4 / span 6; display: flex; gap: 0; }
+header nav a { flex: 1; text-decoration: none; padding: 0 0 0 10px; border-left: 1px solid var(--line); line-height: 56px; transition: background-color .15s, color .15s; }
+header nav a:hover { background: var(--ink); color: var(--paper); }
+.go { grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; gap: 12px; height: 40px; padding: 0 16px; background: var(--red); color: var(--paper); text-decoration: none; font: 600 13px "IBM Plex Mono"; text-transform: uppercase; transition: transform .12s var(--out), background-color .15s; }
+.go:hover { background: var(--ink); } .go:active { transform: scale(.97); }
+.go.big { height: 64px; padding: 0 28px; font-size: 15px; }
+
+/* hero: the wordmark runs the full width; the plan sits in the grid like a figure */
+.mark { margin: 0; padding: 18px 24px 0; font: 900 25.2vw/.78 "Archivo"; font-stretch: 62%; letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.mark span { display: inline-block; animation: v4-up 1s var(--out) both; animation-delay: calc(var(--n) * 45ms); }
+@keyframes v4-up { from { transform: translate3d(0, 100%, 0); opacity: 0; } }
+.hero { border-top: 2px solid var(--line); margin-top: 6px; padding-top: 24px; padding-bottom: 56px; align-items: start; }
+.hero h1 { grid-column: 1 / span 5; margin: 0; font: 800 clamp(34px, 3.6vw, 56px)/1 "Archivo"; font-stretch: 80%; letter-spacing: -.02em; text-wrap: balance; }
+.hero h1 b { color: var(--red); font-weight: 800; }
+.hero .copy { grid-column: 1 / span 4; margin-top: 28px; }
+.hero .copy p { margin: 0 0 28px; font-size: 18px; max-width: 36ch; }
+.fig { grid-column: 6 / span 4; grid-row: 1 / span 2; border: 2px solid var(--line); background: var(--paper); }
+.fig__bar { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+.fig__plan { padding: 14px; aspect-ratio: 1.15; }
+.tally { grid-column: 10 / span 3; grid-row: 1 / span 2; display: grid; align-content: start; border-top: 2px solid var(--line); }
+.tally div { padding: 10px 0 14px; border-bottom: 1px solid var(--line); }
+.tally b { display: block; font: 800 clamp(34px, 3.4vw, 56px)/1 "Archivo"; font-stretch: 70%; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tally .red b { color: var(--red); }
+
+/* tickers */
+.tick { border-block: 2px solid var(--line); overflow: hidden; background: var(--ink); color: var(--paper); }
+.tick.alt { background: var(--red); }
+.tick__row { display: flex; width: max-content; animation: v4-tick var(--t, 40s) linear infinite; }
+.tick.rev .tick__row { animation-direction: reverse; }
+.tick:hover .tick__row { animation-play-state: paused; }
+.tick span { padding: 14px 28px; font: 600 15px "IBM Plex Mono"; text-transform: uppercase; white-space: nowrap; border-right: 1px solid rgb(238 234 223 / .3); }
+.tick span b { font-weight: 600; opacity: .6; margin-left: 10px; }
+@keyframes v4-tick { to { transform: translate3d(-50%, 0, 0); } }
+
+section { padding-block: 96px; border-bottom: 2px solid var(--line); }
+.sh { grid-column: 1 / span 12; display: grid; grid-template-columns: subgrid; align-items: end; border-bottom: 2px solid var(--line); padding-bottom: 20px; margin-bottom: 48px; }
+.sh .idx { grid-column: span 2; font: 900 clamp(64px, 8vw, 140px)/.8 "Archivo"; font-stretch: 62%; color: var(--red); }
+.sh h2 { grid-column: 3 / span 7; margin: 0; font: 850 clamp(40px, 5.4vw, 88px)/.9 "Archivo"; font-stretch: 72%; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+.sh p { grid-column: 10 / span 3; margin: 0; font-size: 15px; color: var(--muted); }
+
+.steps { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.step { grid-column: span 4; border-left: 2px solid var(--line); padding: 0 20px 0 14px; }
+.step .n { font: 900 120px/.8 "Archivo"; font-stretch: 62%; }
+.step h3 { margin: 24px 0 8px; font: 800 26px "Archivo"; font-stretch: 85%; text-transform: uppercase; }
+.step p { margin: 0; max-width: 36ch; }
+
+/* ledger restyle: a ruled account book */
+.ledgerbox { grid-column: 1 / -1; border: 2px solid var(--line); padding: 24px; background: #F6F3EA; }
+.ledgerbox .hg-seg { background: transparent; border: 2px solid var(--line); padding: 0; gap: 0; }
+.ledgerbox .hg-seg button { border-radius: 0; font: 600 13px "IBM Plex Mono"; text-transform: uppercase; border-right: 2px solid var(--line); }
+.ledgerbox .hg-seg button:last-child { border-right: 0; }
+.ledgerbox .hg-seg button[aria-checked="true"] { background: var(--red); }
+.ledgerbox .hg-row { border-bottom: 1px solid var(--ink); padding: 10px 0; }
+.ledgerbox .hg-name { font: 700 16px "Archivo"; text-transform: uppercase; font-stretch: 85%; }
+.ledgerbox .hg-total { font: 900 clamp(48px, 6vw, 96px)/.9 "Archivo"; font-stretch: 65%; letter-spacing: -.02em; }
+.ledgerbox .hg-meter { height: 14px; border-radius: 0; border: 2px solid var(--line); background: transparent; }
+.ledgerbox .hg-meter i { background: var(--red); }
+.ledgerbox .hg-plan { border: 2px solid var(--line); background: var(--paper); padding: 10px; }
+
+.mtable { grid-column: 3 / span 10; border-top: 2px solid var(--line); }
+.mrow { display: grid; grid-template-columns: 1fr 2fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.mrow .bar { height: 32px; background: rgb(18 18 18 / .08); position: relative; }
+.mrow .bar i { position: absolute; inset: 0; background: var(--c, var(--ink)); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s var(--out) var(--d, 0s); }
+.mtable.is-in .bar i { transform: scaleX(var(--k)); }
+.mrow b { font: 900 48px/.9 "Archivo"; font-stretch: 65%; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.mnote { grid-column: 3 / span 6; margin-top: 32px; font-size: 18px; }
+
+.faq { grid-column: 3 / span 10; border-top: 2px solid var(--line); }
+.faq .hg-q { border-bottom: 1px solid var(--line); } .faq .hg-q summary { font: 700 20px "Archivo"; font-stretch: 85%; text-transform: uppercase; }
+
+.close { padding-block: 120px; }
+.close h2 { grid-column: 1 / -1; margin: 0; font: 900 clamp(64px, 12vw, 220px)/.82 "Archivo"; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.02em; }
+.close .go { grid-column: 1 / span 4; justify-self: start; margin-top: 40px; }
+footer { padding-block: 24px 104px; }
+footer .g > * { grid-column: span 3; }
+footer a { text-decoration: none; } footer a:hover { color: var(--red); }
+
+@media (max-width: 900px) {
+  .g { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 16px; column-gap: 12px; } .cols { display: none; }
+  header nav { display: none; } .logo { grid-column: span 2; } .go { grid-column: 3 / span 2; }
+  .hero h1, .hero .copy, .fig, .tally, .sh h2, .sh p, .ledgerbox, .mtable, .mnote, .faq, .step { grid-column: 1 / -1; grid-row: auto; }
+  .fig, .tally { margin-top: 32px; } .sh .idx { grid-column: 1 / -1; } .sh p { margin-top: 16px; }
+  .step + .step { margin-top: 40px; }
+  .mrow { grid-template-columns: 1fr auto; } .mrow .bar { grid-column: 1 / -1; grid-row: 2; }
+  footer .g > * { grid-column: span 2; margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cols" aria-hidden="true"></div>
+<i class="sweep" aria-hidden="true"></i>
+<div class="page">
+<header id="top"><div class="g">
+  <a class="logo" href="#top">HomeGrid</a>
+  <nav aria-label="Sections"><a class="mono" href="#how">How it works</a><a class="mono" href="#ledger">Ledger</a><a class="mono" href="#model">Model</a><a class="mono" href="#faq">Questions</a></nav>
+  <a class="go" href="../app.html">Open the planner</a>
+</div></header>
+
+<main id="main">
+<p class="mark" aria-hidden="true"></p>
+<div class="g hero">
+  <h1>Real IKEA furniture, placed in your room, <b>never a cent over budget.</b></h1>
+  <div class="copy"><p>Width, depth, doors, windows, budget. HomeGrid returns a furnished plan with every piece named and priced.</p><a class="go big" href="../app.html">Plan a room</a></div>
+  <figure class="fig" style="margin:0" aria-label="Live plan">
+    <div class="fig__bar mono"><span id="f-room">Fig. 1 · Bedroom</span><span id="f-size">400 × 350 cm</span></div>
+    <div class="fig__plan" id="hero-plan"></div>
+  </figure>
+  <div class="tally mono" aria-live="polite">
+    <div class="red">Total<b id="t-total">€799.95</b></div>
+    <div>Budget<b id="t-budget">€800</b></div>
+    <div>Pieces<b id="t-n">7</b></div>
+    <div>Planned in<b id="t-ms">24 ms</b></div>
+  </div>
+</div>
+<div class="tick" aria-hidden="true"><div class="tick__row" id="tick1" style="--t:60s"></div></div>
+<div class="tick alt rev" aria-hidden="true"><div class="tick__row" id="tick2" style="--t:46s"></div></div>
+
+<section id="how"><div class="g">
+  <div class="sh"><span class="idx">A</span><h2 data-r>Three inputs. One plan.</h2><p data-r style="--d:.1s">No drag-and-drop. You describe the room; HomeGrid places it.</p></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="ledger"><div class="g">
+  <div class="sh"><span class="idx">B</span><h2 data-r>The ledger always balances.</h2><p data-r style="--d:.1s">Twelve real plans. Choose a room and a budget; every line is an IKEA product with its catalog price.</p></div>
+  <div class="ledgerbox" data-r><div id="demo"></div></div>
+</div></section>
+
+<section id="model"><div class="g">
+  <div class="sh"><span class="idx">C</span><h2 data-r>Trained on 9,009 rooms.</h2><p data-r style="--d:.1s">ProcTHOR-10K floor plans: 8,102 to learn from, 907 held back to test.</p></div>
+  <div class="mtable" data-r>
+    <p class="mono" style="margin:14px 0 4px">Better of two positions · 31,368 pairs · 907 unseen rooms</p>
+    <div class="mrow"><span class="mono">HomeGrid model</span><div class="bar"><i style="--k:.868;--c:var(--red)"></i></div><b>86.8%</b></div>
+    <div class="mrow"><span class="mono">Plain rules</span><div class="bar"><i style="--k:.531;--d:.15s"></i></div><b>53.1%</b></div>
+    <div class="mrow"><span class="mono">Products</span><div class="bar"><i style="--k:.885;--d:.3s;--c:#8A867C"></i></div><b>407/460</b></div>
+  </div>
+  <p class="mnote" data-r>The model decides where things go. Plain rules then check that nothing overlaps, sticks out of a wall or blocks a door.</p>
+</div></section>
+
+<section id="faq"><div class="g">
+  <div class="sh"><span class="idx">D</span><h2 data-r>Questions.</h2><p data-r style="--d:.1s">Short answers, no small print.</p></div>
+  <div class="faq" id="faql" data-r></div>
+</div></section>
+
+<section class="close" style="border:0"><div class="g">
+  <h2 data-r>Measure. Budget. Done.</h2>
+  <a class="go big" href="../app.html" data-r style="--d:.1s">Plan a room</a>
+</div></section>
+</main>
+<footer><div class="g mono">
+  <span>HomeGrid</span><span>Prices: IKEA Italia catalog, 27 Nov 2026</span>
+  <span><a href="#how">How it works</a> · <a href="#model">Model</a></span><span><a href="#faq">Questions</a> · <a href="../app.html">Planner</a></span>
+</div></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+document.querySelector(".cols").innerHTML = Array.from({ length: 12 }, (_, n) => `<i style="--n:${n}"></i>`).join("");
+document.querySelector(".mark").innerHTML = [..."HOMEGRID"].map((ch, n) => `<span style="--n:${n}">${ch}</span>`).join("");
+$("steps").innerHTML = HG.STEPS.map(([h, p], i) => `<div class="step" data-r style="--d:${i * .1}s"><div class="n">${i + 1}</div><h3>${h}</h3><p>${p}</p></div>`).join("");
+// tickers from every real plan
+const all = Object.values(HG.ROOMS).flatMap((r) => Object.values(r.plans).flatMap((p) => p.pieces));
+const uniq = [...new Map(all.map((p) => [p[0], p])).values()];
+const tickHTML = (list) => { const s = list.map(([n, c, pr]) => `<span>${n}<b>${HG.eur.format(pr)}</b></span>`).join(""); return s + s; };
+$("tick1").innerHTML = tickHTML(uniq.slice(0, Math.ceil(uniq.length / 2)));
+$("tick2").innerHTML = tickHTML(uniq.slice(Math.ceil(uniq.length / 2)));
+
+HG.cycle($("hero-plan"), { wall: "#121212", stroke: "#121212", door: "#C41E15", window: "#C41E15", bg: "#EEEADF", font: "Archivo", rx: 0, sw: 1.5 }, { onChange: (t, b, p) => {
+  $("f-room").textContent = `Fig. 1 · ${HG.ROOM_NAME[t]}`; $("f-size").textContent = `${HG.ROOMS[t].width} × ${HG.ROOMS[t].depth} cm`;
+  HG.countUp($("t-total"), p.total, { dur: 700 }); $("t-budget").textContent = HG.eur0.format(b); $("t-n").textContent = p.pieces.length; $("t-ms").textContent = `${p.ms} ms`;
+}});
+HG.ledger($("demo"), { wall: "#121212", stroke: "#121212", door: "#C41E15", window: "#C41E15", bg: "#EEEADF", font: "IBM Plex Mono", rx: 0, dims: "#C41E15", sw: 1.5 });
+HG.faq($("faql"));
+HG.reveal();
+HG.switcher(4);
+const sweep = document.querySelector(".sweep");
+HG.loop((t, dt, inp) => { sweep.style.transform = `translate3d(0, ${(inp.progress * (innerHeight - 2)).toFixed(1)}px, 0)`; });
+</script>
+</body>
+</html>

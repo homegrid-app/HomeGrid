@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeGrid · Gallery</title>
+<meta name="description" content="HomeGrid furnishes a room with real IKEA products inside your budget.">
+<meta name="theme-color" content="#E9E6E0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root { --wall: #E9E6E0; --wall2: #DEDAD2; --ink: #0B0B0A; --muted: #5A564F; --line: rgb(11 11 10 / .14); --warm: #FFE9C2;
+  --hg-ink: var(--ink); --hg-muted: var(--muted); --hg-line: var(--line); --hg-accent: var(--ink); --hg-on-accent: var(--wall); --hg-mono: "Hanken Grotesk", sans-serif; --hg-radius: 0px; }
+::selection { background: var(--ink); color: var(--wall); }
+body { background: var(--wall); color: var(--ink); font: 400 17px/1.6 "Hanken Grotesk", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.wrap { width: min(1320px, 100% - 48px); margin-inline: auto; }
+
+/* gallery light: two warm spot pools drift slowly; one follows the cursor */
+.light { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.spot { position: absolute; width: 70vmax; height: 70vmax; left: 0; top: 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 200 / .75), rgb(255 236 200 / 0)); mix-blend-mode: soft-light; will-change: transform; }
+.spot.b { width: 55vmax; height: 55vmax; background: radial-gradient(closest-side, rgb(255 255 255 / .7), rgb(255 255 255 / 0)); mix-blend-mode: normal; opacity: .55; }
+.vignette { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(120% 90% at 50% 20%, transparent 55%, rgb(60 50 40 / .14)); }
+.page { position: relative; z-index: 1; }
+
+header { position: sticky; top: 0; z-index: 20; background: rgb(233 230 224 / .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+.logo { font-weight: 800; letter-spacing: -.03em; font-size: 20px; text-decoration: none; }
+header nav { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
+header nav a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; background-size: 0 1px; transition: background-size .35s var(--out); padding-bottom: 2px; }
+header nav a:hover { background-size: 100% 1px; }
+.cta { justify-self: end; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border-radius: 99px; background: var(--ink); color: var(--wall); text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .12s var(--out); }
+.cta:active { transform: scale(.97); }
+.cta.big { height: 58px; padding: 0 30px; font-size: 17px; }
+
+/* hero: the title is the wall text; the plan hangs as the work */
+.hero { padding-block: clamp(32px, 6vh, 80px) 120px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; min-height: calc(100svh - 72px); }
+.hero__row { display: contents; }
+.hero__text { grid-column: 1; margin-top: 40px; align-self: start; }
+.work { grid-column: 2; grid-row: 1 / span 2; }
+.hero h1 { grid-column: 1; align-self: end; margin: 0; font-weight: 850; font-size: clamp(60px, 8.6vw, 144px); line-height: .84; letter-spacing: -.055em; text-wrap: balance; }
+.hero h1 span { display: block; overflow: hidden; padding-bottom: .04em; }
+.hero h1 span i { display: block; font-style: normal; animation: v2-rise 1.3s var(--out) both; }
+.hero h1 span:nth-child(2) i { animation-delay: .1s; } .hero h1 span:nth-child(3) i { animation-delay: .2s; }
+@keyframes v2-rise { from { transform: translate3d(0, 105%, 0); } }
+.hero__text { animation: v2-fade 1.2s var(--out) .45s both; }
+.hero__text p { margin: 0 0 32px; font-size: 20px; line-height: 1.5; max-width: 34ch; }
+@keyframes v2-fade { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+.work { position: relative; animation: v2-hang 1.6s var(--out) .3s both; }
+@keyframes v2-hang { from { opacity: 0; transform: translate3d(0, -30px, 0); } }
+.frame { background: #FBFAF7; padding: clamp(24px, 4vw, 56px); box-shadow: 0 1px 1px rgb(0 0 0 / .05), 0 30px 60px -20px rgb(50 40 30 / .35), 0 60px 120px -40px rgb(50 40 30 / .25); border: 10px solid #1B1A18; }
+.frame .hg-svg, .frame > div { width: 100%; aspect-ratio: 1.25; }
+.label { position: absolute; right: -8px; bottom: -96px; width: 260px; background: #FBFAF7; padding: 14px 16px; font-size: 13px; line-height: 1.45; box-shadow: 0 10px 24px -12px rgb(50 40 30 / .4); }
+.label b { display: block; font-size: 15px; } .label span { color: var(--muted); }
+
+section { padding-block: clamp(110px, 16vh, 190px); position: relative; }
+h2 { margin: 0; font-weight: 850; font-size: clamp(44px, 6vw, 96px); line-height: .9; letter-spacing: -.05em; text-wrap: balance; }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: end; }
+.intro p { margin: 0; font-size: 19px; color: var(--muted); max-width: 40ch; }
+
+/* steps as three wall texts with a hairline from floor to ceiling */
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 96px; }
+.rooms article { padding: 0 32px 0 0; border-left: 1px solid var(--ink); padding-left: 24px; min-height: 280px; display: flex; flex-direction: column; }
+.rooms .gal { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.rooms h3 { margin: auto 0 12px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.rooms p { margin: 0; color: var(--muted); max-width: 32ch; }
+
+/* the collection: real pieces drawn front-on at 1 : 12, floating over plinths */
+.collection { background: var(--wall2); overflow: hidden; }
+.hall { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(16px, 3vw, 48px); margin-top: 110px; min-height: 360px; }
+.ex { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+.ex .obj { will-change: transform; filter: drop-shadow(0 26px 22px rgb(50 40 30 / .28)); }
+.ex .obj div { background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.ex .plinth { width: 100%; height: 14px; margin-top: 46px; background: linear-gradient(#F4F2ED, #D9D4CA); box-shadow: 0 18px 30px -16px rgb(50 40 30 / .45); }
+.ex .cap { margin-top: 18px; font-size: 13px; line-height: 1.4; text-align: center; }
+.ex .cap b { display: block; font-size: 15px; letter-spacing: -.01em; } .ex .cap span { color: var(--muted); }
+
+.pricelist { background: #FBFAF7; padding: clamp(24px, 4vw, 56px); margin-top: 64px; box-shadow: 0 30px 60px -30px rgb(50 40 30 / .35); }
+
+.essay { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.essay .text p { font-size: 20px; line-height: 1.55; margin: 0 0 22px; max-width: 46ch; }
+.figs { display: grid; gap: 0; }
+.fig { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 24px; padding: 22px 0; border-top: 1px solid var(--ink); }
+.fig b { font-weight: 850; font-size: clamp(48px, 6vw, 92px); letter-spacing: -.06em; line-height: .9; }
+.fig span { color: var(--muted); max-width: 26ch; text-align: right; }
+
+.visit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+.close h2 { font-size: clamp(56px, 10vw, 170px); }
+footer { padding-block: 48px 104px; border-top: 1px solid var(--line); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--muted); }
+footer a { text-decoration: none; } footer a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  header nav { display: none; } header .wrap { grid-template-columns: 1fr auto; }
+  .hero, .intro, .essay, .visit { grid-template-columns: 1fr; } .work { grid-column: 1; grid-row: auto; margin-top: 48px; }
+  .label { position: static; width: auto; margin-top: 16px; }
+  .rooms { grid-template-columns: 1fr; gap: 40px; } .rooms article { min-height: 0; } .rooms h3 { margin-top: 32px; }
+  .hall { flex-wrap: wrap; justify-content: center; row-gap: 56px; } .ex { flex: 0 0 40%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="light" aria-hidden="true"><i class="spot a"></i><i class="spot b"></i></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="page">
+<header id="top"><div class="wrap">
+  <a class="logo" href="#top">HomeGrid</a>
+  <nav aria-label="Sections"><a href="#rooms">How it works</a><a href="#collection">The pieces</a><a href="#prices">Try a room</a><a href="#essay">Model</a><a href="#visit">Questions</a></nav>
+  <a class="cta" href="../app.html">Open the planner</a>
+</div></header>
+
+<main id="main">
+<div class="wrap hero">
+  <h1 aria-label="Every piece here is for sale."><span><i>Every piece</i></span><span><i>here is</i></span><span><i>for sale.</i></span></h1>
+  <div class="hero__row">
+    <div class="hero__text">
+      <p>HomeGrid furnishes your room with real IKEA products, at real prices, inside the budget you set. Give it the walls; it places every piece.</p>
+      <a class="cta big" href="../app.html">Plan a room</a>
+    </div>
+    <figure class="work" style="margin:0">
+      <div class="frame"><div id="hero-plan"></div></div>
+      <figcaption class="label" aria-live="polite"><b id="l-title">Bedroom, 2026</b><span id="l-body">7 IKEA pieces on 400 × 350 cm. €799.95 of €800. Planned in 24 ms.</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="rooms"><div class="wrap">
+  <div class="intro"><h2 data-r>Three rooms to walk through.</h2><p data-r style="--d:.1s">You describe the space once. HomeGrid does the curating: what goes in, where it stands, what it costs.</p></div>
+  <div class="rooms" id="steps"></div>
+</div></section>
+
+<section id="collection" class="collection"><div class="wrap">
+  <div class="intro"><h2 data-r>The bedroom, piece by piece.</h2><p data-r style="--d:.1s">Seven pieces HomeGrid chose for a 400 × 350 cm bedroom with an €800 budget. Drawn front-on, to the same scale.</p></div>
+  <div class="hall" id="hall"></div>
+</div></section>
+
+<section id="prices"><div class="wrap">
+  <div class="intro"><h2 data-r>The price list changes with the budget.</h2><p data-r style="--d:.1s">Twelve real plans: three rooms, four budgets. Pick one and the room is rehung.</p></div>
+  <div class="pricelist" data-r style="--d:.12s"><div id="demo"></div></div>
+</div></section>
+
+<section id="essay"><div class="wrap essay">
+  <div class="text">
+    <h2 data-r style="margin-bottom:40px">A model that has seen 9,009 rooms.</h2>
+    <p data-r style="--d:.08s">HomeGrid's layout model learned from ProcTHOR-10K floor plans: where a bed meets a wall, how far a desk sits from a window, which corner a wardrobe takes.</p>
+    <p data-r style="--d:.14s">A second pass of plain rules checks the result: nothing overlaps, nothing sticks out of the walls, nothing blocks a door.</p>
+  </div>
+  <div class="figs">
+    <div class="fig" data-r><b>86.8%</b><span>of the time it picks the better of two positions, in 907 rooms it never saw</span></div>
+    <div class="fig" data-r style="--d:.06s"><b>53.1%</b><span>for plain placement rules on the same 31,368 pairs</span></div>
+    <div class="fig" data-r style="--d:.12s"><b>460</b><span>IKEA products to choose from, 407 with a 3D model</span></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <h2 data-r>Visitor information</h2>
+  <div id="faq" data-r style="--d:.08s"></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 data-r>Your room is the next exhibition.</h2>
+  <p data-r style="--d:.1s;margin:48px 0 0"><a class="cta big" href="../app.html">Plan a room</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>HomeGrid · Prices from the IKEA Italia catalog, 27 November 2026</span>
+  <span><a href="#rooms">How it works</a> · <a href="#essay">Model</a> · <a href="#visit">Questions</a> · <a href="../app.html">Planner</a></span>
+</div></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const theme = { wall: "#1B1A18", stroke: "rgb(0 0 0 / .3)", door: "#1B1A18", window: "#1B1A18", bg: "#FBFAF7", font: "Hanken Grotesk", rx: 1 };
+HG.cycle($("hero-plan"), theme, { every: 5200, onChange: (t, b, p) => {
+  $("l-title").textContent = `${HG.ROOM_NAME[t]}, 2026`;
+  $("l-body").textContent = `${p.pieces.length} IKEA pieces on ${HG.ROOMS[t].width} × ${HG.ROOMS[t].depth} cm. ${HG.eur.format(p.total)} of ${HG.eur0.format(b)}. Planned in ${p.ms} ms.`;
+}});
+$("steps").innerHTML = HG.STEPS.map(([h, p], i) => `<article data-r style="--d:${i * .1}s"><span class="gal">Room ${i + 1}</span><h3>${h}</h3><p>${p}</p></article>`).join("");
+
+// exhibits: front elevation at 1 cm = 0.9 px (scaled down on small screens)
+const pieces = HG.plan("bedroom", 800).pieces;
+const seen = new Set();
+const ex = pieces.filter(([n]) => !seen.has(n) && seen.add(n));
+const sc = Math.min(1.05, innerWidth / 1400);
+$("hall").innerHTML = ex.map(([n, cat, price, col, , , w, d, , h], i) => {
+  const fw = cat === "bed" ? Math.min(w, d) : Math.max(w, d) > 120 ? Math.max(w, d) : w;
+  let shape;
+  if (cat.includes("lamp")) shape = `<div style="width:${24 * sc}px;height:${18 * sc}px;--c:#F1E3C0;border-radius:2px 2px 0 0"></div><div style="width:${3 * sc}px;height:${22 * sc}px;margin:auto;--c:#333"></div><div style="width:${14 * sc}px;height:${4 * sc}px;margin:auto;--c:#333"></div>`;
+  else shape = `<div style="width:${fw * sc}px;height:${h * sc}px;--c:${col}"></div>`;
+  const count = pieces.filter((p) => p[0] === n).length;
+  return `<div class="ex" data-r style="--d:${i * .07}s"><div class="obj" data-speed="${(i % 3) * .04 + .03}">${shape}</div><div class="plinth"></div><p class="cap"><b>${n}${count > 1 ? ` × ${count}` : ""}</b><span>${HG.CAT[cat]} · ${h} cm high<br>${HG.eur.format(price * count)}</span></p></div>`;
+}).join("");
+
+HG.ledger($("demo"), { ...theme, dims: "#5A564F" });
+HG.faq($("faq"));
+HG.reveal();
+HG.switcher(2);
+
+// light + parallax
+const [sa, sb] = document.querySelectorAll(".spot");
+const objs = [...document.querySelectorAll(".obj")];
+HG.loop((t, dt, inp) => {
+  const w = innerWidth, h = innerHeight, m = Math.max(w, h);
+  sa.style.transform = `translate3d(${inp.sx * w - m * .35}px, ${inp.sy * h - m * .35}px, 0)`;
+  sb.style.transform = `translate3d(${w * (.55 + Math.sin(t * .11) * .25) - m * .275}px, ${h * (.2 + Math.cos(t * .09) * .15) - m * .275 - inp.scroll * .04}px, 0)`;
+  for (const o of objs) {
+    const r = o.parentNode.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > h + 100) continue;
+    const k = (r.top + r.height / 2 - h / 2) / h;
+    o.style.transform = `translate3d(0, ${(-k * 120 * o.dataset.speed * 10 + Math.sin(t * .8 + r.left * .01) * 4).toFixed(1)}px, 0)`;
+  }
+});
+</script>
+</body>
+</html>

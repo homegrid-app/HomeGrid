@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "AI room layout planner",
+ "primary": "Plan a room",
+ "rounds": 3,
+ "start": "2026-12-06T21:15:43.569Z",
+ "by": "gate.mjs --start"
+}

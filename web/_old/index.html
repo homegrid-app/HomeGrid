@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>HomeGrid</title>
+  <script>
+    // il tema si applica prima di disegnare, per non far lampeggiare la pagina
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("homegrid-theme"); } catch { /* memoria non disponibile */ }
+      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div>
+        <h1>HomeGrid</h1>
+        <p id="info" class="note"></p>
+      </div>
+    </div>
+    <button type="button" id="theme" class="soft" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span><span id="theme-text">Tema scuro</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="panel">
+      <details class="card" open>
+        <summary><span class="dot lilac"></span>La stanza</summary>
+        <div id="types" class="pills" role="group" aria-label="Tipo di stanza"></div>
+        <select id="type" hidden></select>
+        <div class="pair">
+          <label class="field">Larghezza (cm)<input id="width" type="number" min="100" max="2000" value="400" required></label>
+          <label class="field">Profondità (cm)<input id="depth" type="number" min="100" max="2000" value="350" required></label>
+        </div>
+        <div class="field">
+          <span id="wall-label">Colore pareti</span>
+          <div class="walls-pick">
+            <div id="wall-presets" class="dots" role="group" aria-labelledby="wall-label"></div>
+            <input id="wall" type="color" value="#f2efe8" aria-label="colore pareti personalizzato">
+          </div>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary><span class="dot peach"></span>Cosa ci mettiamo</summary>
+        <div id="wishes"></div>
+        <div id="add-wish-box" class="add-wish" hidden>
+          <select id="extra" aria-label="altro tipo di mobile da aggiungere"></select>
+          <button type="button" class="soft small" id="add-wish">+ Aggiungi</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="dot rose"></span>Palette e budget</summary>
+        <label class="field">Palette dei prodotti<select id="preset"></select></label>
+        <div id="swatches"></div>
+        <button type="button" class="soft small" id="add-colour">+ Aggiungi colore</button>
+        <div class="pair">
+          <label class="field">Budget totale (€)<input id="total" type="number" min="0" step="any" placeholder="libero"></label>
+          <label class="field">Per prodotto (€)<input id="per-item" type="number" min="0" step="any" placeholder="libero"></label>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="dot sky"></span>Porte e finestre</summary>
+        <div id="openings"></div>
+        <div class="buttons">
+          <button type="button" class="soft small" id="add-door">+ Porta</button>
+          <button type="button" class="soft small" id="add-window">+ Finestra</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="dot mint"></span>Opzioni</summary>
+        <label class="switch"><input id="model" type="checkbox"><i></i><span id="model-text">Disponi i mobili con il modello addestrato</span></label>
+        <label class="switch"><input id="prefer-models" type="checkbox"><i></i><span id="prefer-text">Scegli prodotti con un modello 3D vero</span></label>
+      </details>
+
+      <div class="actions">
+        <button type="submit" class="primary">Arreda la stanza</button>
+        <button type="button" class="soft" id="shuffle" disabled>Rimescola posizioni</button>
+      </div>
+    </form>
+
+    <div class="content">
+      <a class="jump" href="#form">Modifica la stanza</a>
+      <div id="stats" class="stats"></div>
+      <p id="status" class="status" role="status"></p>
+
+      <section class="stage">
+        <div class="stage-bar">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-tab="three" aria-selected="true">3D</button>
+            <button type="button" role="tab" data-tab="plan" aria-selected="false">Pianta</button>
+            <button type="button" role="tab" data-tab="elevations" aria-selected="false">Pareti</button>
+            <button type="button" role="tab" data-tab="isometric" aria-selected="false">Isometrica</button>
+          </div>
+          <div class="tools" data-for="three">
+            <button type="button" class="soft small" id="evening" aria-pressed="false">Luci serali</button>
+            <button type="button" class="soft small" id="top-view">Dall'alto</button>
+            <button type="button" class="soft small" id="home-view">Ricentra</button>
+          </div>
+          <div class="tools" data-for="isometric" hidden>
+            <button type="button" class="soft small" id="turn">Ruota di 90°</button>
+          </div>
+        </div>
+        <div data-view="three">
+          <div id="viewer"></div>
+          <p id="viewer-status" class="hint" role="status"></p>
+        </div>
+        <div data-view="plan" hidden><div class="room-wrap"><div id="room"></div></div></div>
+        <div data-view="elevations" hidden><div id="walls"></div></div>
+        <div data-view="isometric" hidden><svg id="iso" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      </section>
+
+      <div id="result"></div>
+    </div>
+  </main>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+  <script type="importmap">{"imports": {"three": "./vendor/three/build/three.module.min.js"}}</script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

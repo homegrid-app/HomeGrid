@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "homegrid", "runtimeExecutable": "./run.sh", "runtimeArgs": ["--port", "8123"], "port": 8123 }
+  ]
+}
