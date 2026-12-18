@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#1c1c1c">
+<meta name="theme-color" content="#030305">
 <title>Planner · HomeGrid</title>
 <meta name="description" content="Plan a room with real IKEA products inside your budget.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="prototypes/app-v8.css">
 </head>
-<body>
+<body data-entrance="drop">
 <a class="skip" href="#stage">Skip to the room</a>
 <header class="bar">
-  <a class="brand" href="./" aria-label="HomeGrid home">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-    <span>HomeGrid</span>
-  </a>
+  <a class="brand" href="index.html" aria-label="HomeGrid home"><i class="orb" aria-hidden="true"></i><span>HomeGrid</span></a>
   <span class="crumb">Planner</span>
   <p id="info" class="info"></p>
 </header>
@@ -76,6 +74,7 @@
       <button type="button" class="btn ghost" id="add-colour">Add colour</button>
       <label class="switch"><input id="model" type="checkbox"><i aria-hidden="true"></i><span id="model-text">Place furniture with the trained model</span></label>
       <label class="switch"><input id="prefer-models" type="checkbox"><i aria-hidden="true"></i><span id="prefer-text">Prefer products with a real 3D model</span></label>
+      <label class="switch"><input id="quick" type="checkbox"><i aria-hidden="true"></i><span>Quick reveal on every plan</span></label>
     </details>
 
     <div class="actions">
@@ -119,7 +118,9 @@
 </main>
 <script src="app.js"></script>
 <script src="views.js"></script>
+<script src="prototypes/app-proto.js"></script>
 <script type="importmap">{"imports": {"three": "./vendor/three/build/three.module.min.js"}}</script>
 <script type="module" src="viewer.js"></script>
+<script type="module" src="prototypes/app-v8-stream.js"></script>
 </body>
 </html>

@@ -79,6 +79,7 @@
   // 3. switcher between the two planner prototypes: keys 1 and 2
   const PAGES = [["app-v8.html", "Orbit"], ["app-v10.html", "Studio"]];
   const here = PAGES.findIndex(([f]) => location.pathname.endsWith(f));
+  if (here < 0) return; // the live planner (web/app.html) has no switcher
   const bar = document.createElement("nav");
   bar.className = "proto-switch"; bar.setAttribute("aria-label", "Planner prototypes");
   bar.innerHTML = PAGES.map(([f, n], i) => `<a href="${f}"${i === here ? ' aria-current="page"' : ""}><kbd>${i + 1}</kbd>${n}</a>`).join("");
