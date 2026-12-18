@@ -320,46 +320,43 @@ export function createSwarm(canvas, { reduce, count, contained = false }) {
   return { U, SHAPES, layout, setPlan, setPlanPrims, render, size: () => ({ w, h }) };
 }
 
-// a tape measure seen from the side in 3D (oblique projection), as segments; longest side = 1, y up
+// a soft sewing tape measure: a coiled roll with one end running out on its edge, ticks and a metal tip.
+// Built in 3D (y up, z toward the viewer), seen from slightly above; returns segments, longest side = 1
 export function tapePrims() {
   const out = [];
-  const P = ([x, y, z]) => [x + z * .55, y + z * .34];
+  const P = ([x, y, z]) => [x, y * .92 - z * .4];
   const seg = (a, b, w = 1) => out.push({ seg: [...P(a), ...P(b)], w });
-  const arc = (cx, cy, z, r, a0, a1, w = 1, n = 24) => { for (let i = 0; i < n; i++) { const t0 = a0 + (a1 - a0) * i / n, t1 = a0 + (a1 - a0) * (i + 1) / n; seg([cx + Math.cos(t0) * r, cy + Math.sin(t0) * r, z], [cx + Math.cos(t1) * r, cy + Math.sin(t1) * r, z], w); } };
-  const H = Math.PI / 2, R = .2, Z = .44, h = .5;
-  // case: rounded front face
-  const face = (z, parts, w) => {
-    if (parts.top) seg([-h + R, h, z], [h - R, h, z], w);
-    if (parts.right) seg([h, h - R, z], [h, -h + R, z], w);
-    if (parts.bottom) seg([h - R, -h, z], [-h + R, -h, z], w);
-    if (parts.left) seg([-h, -h + R, z], [-h, h - R, z], w);
-    if (parts.tr) arc(h - R, h - R, z, R, 0, H, w);
-    if (parts.tl) arc(-h + R, h - R, z, R, H, 2 * H, w);
-    if (parts.bl) arc(-h + R, -h + R, z, R, 2 * H, 3 * H, w);
-    if (parts.br) arc(h - R, -h + R, z, R, 3 * H, 4 * H, w);
-  };
-  const all = { top: 1, right: 1, bottom: 1, left: 1, tr: 1, tl: 1, bl: 1, br: 1 };
-  face(0, all, 2.2);
-  face(Z, { top: 1, right: 1, tr: 1 }, 1.4);
-  arc(-h + R, h - R, Z, R, H, H * 1.5, 1.4, 10);
-  arc(h - R, -h + R, Z, R, -H * .5, 0, 1.4, 10);
-  const ct = (a) => [Math.cos(a) * R, Math.sin(a) * R];
-  for (const [cx, cy, a] of [[-h + R, h - R, H * 1.5], [h - R, -h + R, -H * .5]]) { const [dx, dy] = ct(a); seg([cx + dx, cy + dy, 0], [cx + dx, cy + dy, Z], 1.4); }
-  // hub and the rivet in the middle of the face
-  arc(-.04, .04, 0, .27, 0, 4 * H, 1.3, 48);
-  arc(-.04, .04, 0, .07, 0, 4 * H, 1.6, 20);
-  // lock button on top
-  seg([.06, h, .12], [.06, h + .07, .12], 1.2); seg([.06, h + .07, .12], [.3, h + .07, .12], 1.2); seg([.3, h + .07, .12], [.3, h, .12], 1.2);
-  seg([.06, h + .07, .12], [.06, h + .07, .3], .8); seg([.3, h + .07, .12], [.3, h + .07, .3], .8);
-  // the tape: a slightly cupped strip coming out of the case
-  const L = 2.5, y0 = -.42, z0 = .05, z1 = .39, x0 = h;
-  const cup = (z) => y0 + .035 * Math.sin(Math.PI * (z - z0) / (z1 - z0));
-  seg([x0, y0, z0], [x0 + L, y0, z0], 2); seg([x0, y0, z1], [x0 + L, y0, z1], 1.6);
-  for (let i = 0; i < 6; i++) { const za = z0 + (z1 - z0) * i / 6, zb = z0 + (z1 - z0) * (i + 1) / 6; seg([x0 + L, cup(za), za], [x0 + L, cup(zb), zb], 1.4); }
-  // ticks: millimetre-ish marks, longer every 5 and 10
-  for (let i = 1; i * .05 < L - .04; i++) { const x = x0 + i * .05, k = i % 10 === 0 ? .2 : i % 5 === 0 ? .13 : .07; seg([x, cup(z0 + k / 2), z0], [x, cup(z0 + k / 2), z0 + k], i % 10 === 0 ? .9 : .5); }
-  // end hook: small plate hanging down
-  seg([x0 + L, y0, z0], [x0 + L, y0 - .12, z0], 1.4); seg([x0 + L, y0 - .12, z0], [x0 + L, y0 - .12, z1], 1.4); seg([x0 + L, y0 - .12, z1], [x0 + L, y0, z1], 1.2);
+  const line = (pts, w = 1) => { for (let i = 1; i < pts.length; i++) seg(pts[i - 1], pts[i], w); };
+  const TAU = Math.PI * 2, H = .3;
+  // coil: the tape wound into turns, its top edge is a spiral, the outer turn shows its side
+  const R0 = .62, R1 = .3, turns = 6, sp = [];
+  for (let i = 0; i <= 600; i++) { const t = i / 600, a = t * turns * TAU, r = R0 - (R0 - R1) * t; sp.push([Math.cos(a) * r, H, Math.sin(a) * r]); }
+  line(sp, 1.1);
+  const front = (r, y, n = 80) => Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * i / n; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
+  line(front(R0, 0), 1.8); line(front(R0, H), 1.4);
+  seg([R0, 0, 0], [R0, H, 0], 1.4); seg([-R0, 0, 0], [-R0, H, 0], 1.4);
+  // inner hole: the far side of the innermost turn shows its face
+  line(Array.from({ length: 41 }, (_, i) => { const a = Math.PI + Math.PI * i / 40; return [Math.cos(a) * R1, H * .35, Math.sin(a) * R1]; }), .8);
+  // ticks on the outer side, longer every 5 and 10
+  for (let i = 1; i < 120; i++) {
+    const a = Math.PI * i / 120, k = i % 10 === 0 ? .55 : i % 5 === 0 ? .38 : .2;
+    seg([Math.cos(a) * R0, H, Math.sin(a) * R0], [Math.cos(a) * R0, H * (1 - k), Math.sin(a) * R0], i % 10 === 0 ? .9 : .5);
+  }
+  // the loose end leaves the outer turn at the front right and curls out to the left, standing on its edge
+  const a0 = Math.PI * .2, p0 = [Math.cos(a0) * R0, Math.sin(a0) * R0], d0 = [-Math.sin(a0), Math.cos(a0)];
+  const c1 = [p0[0] + d0[0] * .9, p0[1] + d0[1] * .9], c2 = [-1.25, 1.25], p3 = [-1.75, .55];
+  const bez = (t) => { const u = 1 - t; return [0, 1].map((j) => u * u * u * p0[j] + 3 * u * u * t * c1[j] + 3 * u * t * t * c2[j] + t * t * t * p3[j]); };
+  const path = Array.from({ length: 161 }, (_, i) => bez(i / 160));
+  line(path.map(([x, z]) => [x, 0, z]), 1.8); line(path.map(([x, z]) => [x, H, z]), 1.6);
+  // ticks along the loose end, by arc length
+  let acc = 0, next = .05, n = 0;
+  for (let i = 1; i < path.length; i++) {
+    const [x0, z0] = path[i - 1], [x1, z1] = path[i]; acc += Math.hypot(x1 - x0, z1 - z0);
+    if (acc >= next && i < path.length - 12) { n++; next += .05; const k = n % 10 === 0 ? .55 : n % 5 === 0 ? .38 : .2; seg([x1, H, z1], [x1, H * (1 - k), z1], n % 10 === 0 ? .9 : .5); }
+  }
+  // metal tip: the last stretch of the strip, solid
+  for (let i = path.length - 12; i < path.length; i++) { const [x, z] = path[i]; seg([x, 0, z], [x, H, z], 1.1); }
+  seg([...[p3[0]].concat([0, p3[1]])], [p3[0], H, p3[1]], 1.6);
   // centre and scale
   let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
   for (const { seg: [x1, y1, x2, y2] } of out) { a = Math.min(a, x1, x2); c = Math.max(c, x1, x2); b = Math.min(b, y1, y2); d = Math.max(d, y1, y2); }
